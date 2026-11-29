@@ -1,45 +1,952 @@
 <!DOCTYPE html>
-
 <html lang="it">
 <head>
-<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
-<title>Da Carmelo al Crocifisso | Pizzeria nel cuore di Ortigia a Ortigia, Siracusa</title>
-<meta content="Da Carmelo Lungomare, pizzeria nel cuore di Ortigia in Via del Crocifisso 44/46, Ortigia, Siracusa. Scopri il locale e contattaci." name="description"/>
-<meta content="noindex,follow" name="robots"/><meta content="#FAF9F6" name="theme-color"/>
-<meta content="website" property="og:type"/><meta content="Da Carmelo Lungomare | Life's Flow" property="og:title"/><meta content="Pizzeria nel cuore di Ortigia, Via del Crocifisso 44/46, Siracusa." property="og:description"/>
-<link href="logo.png" rel="icon" type="image/png"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&amp;family=Montserrat:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
-<link href="style.css?v=17" rel="stylesheet"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Da Carmelo Lungomare","servesCuisine":"Pizza","telephone":"+39 0931 138 5898","address":{"@type":"PostalAddress","streetAddress":"Via del Crocifisso 44/46","postalCode":"96100","addressLocality":"Siracusa","addressRegion":"SR","addressCountry":"IT"},"sameAs":["https://www.instagram.com/dacarmelortigia"]}</script>
-<script defer="" src="crocifisso-config.js?v=1"></script><script defer="" src="app.js?v=17"></script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,72,400&amp;display=swap"/>
-<link rel="stylesheet" href="venues.css?v=1"></head>
-<body class="crocifisso">
-<a class="skip" data-en="Skip to content" data-it="Salta al contenuto" href="#main">Salta al contenuto</a>
-<header class="header" id="header"><div class="site-switch" aria-label="Sedi"><a class="home-link" data-page="index.html" href="index.html" data-it="Tutte le sedi" data-en="Both locations">Tutte le sedi</a><span class="site-switch-rule" aria-hidden="true"></span><a data-page="crocifisso.html" href="crocifisso.html" aria-current="page">Al Crocifisso</a><a data-page="lungomare.html" href="lungomare.html">Al Lungomare</a></div>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Da Carmelo al Crocifisso | Ristorante Pizzeria Ortigia</title>
+<meta name="description" content="Da Carmelo – Cucina siciliana tradizionale e pizzeria artigianale nel cuore di Ortigia, Siracusa. Drink · Feel · Eat."/>
+<meta property="og:title" content="Da Carmelo – Life's Flow"/>
+<meta property="og:image" content="crocifisso-media-0.jpg"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:     #1C1008;
+  --ink2:    #2E1A0C;
+  --cream:   #F8F2E8;
+  --cream2:  #EFE8D8;
+  --gold:    #B8841A;
+  --gold2:   #D4A030;
+  --stone:   #C4B49A;
+  --muted:   #7A6A54;
+  --white:   #FDFAF5;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Montserrat',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--cream2)}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px}
 
-<nav aria-label="Menu" class="nav" id="nav"><a data-en="Gallery" data-it="Galleria" href="#galleria">Galleria</a><a data-en="Menu" data-it="Menù" href="#menu">Menù</a><a data-en="Contact" data-it="Contatti" href="#contatti">Contatti</a></nav>
-<div class="header-actions"><div aria-label="Language" class="language"><button aria-pressed="true" data-lang="it" type="button">IT</button><span>/</span><button aria-pressed="false" data-lang="en" type="button">EN</button></div><a class="button header-book" data-en="Book" data-it="Prenota" href="#prenota">Prenota</a><button aria-controls="nav" aria-expanded="false" aria-label="Apri menu" class="hamburger" type="button"><span></span><span></span></button></div>
-</header>
-<main id="main">
-<section class="hero" id="hero">
-<div aria-hidden="true" class="hero-media" id="hero-media"></div>
-<div class="hero-content"><img alt="Da Carmelo – Life's Flow – Drink Feel Eat" class="hero-logo" src="logo.png"/><h1 aria-label="Da Carmelo Lungomare" class="hero-title"><span>al Crocifisso</span></h1></div>
+/* ─ UTILS ─ */
+.reveal{opacity:0;transform:translateY(50px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1)}
+.reveal.up{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-60px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1)}
+.reveal-left.up{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(60px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1)}
+.reveal-right.up{opacity:1;transform:translateX(0)}
+.reveal-scale{opacity:0;transform:scale(.92);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1.1s cubic-bezier(.16,1,.3,1)}
+.reveal-scale.up{opacity:1;transform:scale(1)}
+
+/* Stagger children */
+.stagger > *{opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.stagger.up > *:nth-child(1){opacity:1;transform:translateY(0);transition-delay:.05s}
+.stagger.up > *:nth-child(2){opacity:1;transform:translateY(0);transition-delay:.15s}
+.stagger.up > *:nth-child(3){opacity:1;transform:translateY(0);transition-delay:.25s}
+.stagger.up > *:nth-child(4){opacity:1;transform:translateY(0);transition-delay:.35s}
+.stagger.up > *:nth-child(5){opacity:1;transform:translateY(0);transition-delay:.45s}
+.stagger.up > *:nth-child(6){opacity:1;transform:translateY(0);transition-delay:.55s}
+.stagger.up > *:nth-child(7){opacity:1;transform:translateY(0);transition-delay:.65s}
+.stagger.up > *:nth-child(8){opacity:1;transform:translateY(0);transition-delay:.75s}
+.stagger.up > *:nth-child(9){opacity:1;transform:translateY(0);transition-delay:.85s}
+
+/* Line draw */
+.line-draw{width:0;height:1px;background:var(--gold);transition:width 1.2s cubic-bezier(.16,1,.3,1)}
+.line-draw.up{width:60px}
+
+/* Menu rows animation */
+.menu-row{opacity:0;transform:translateX(-12px);transition:opacity .5s ease,transform .5s ease,background .25s}
+.menu-panel.active .menu-row{opacity:1;transform:translateX(0)}
+.menu-panel.active .menu-row:nth-child(1){transition-delay:.04s}
+.menu-panel.active .menu-row:nth-child(2){transition-delay:.08s}
+.menu-panel.active .menu-row:nth-child(3){transition-delay:.12s}
+.menu-panel.active .menu-row:nth-child(4){transition-delay:.16s}
+.menu-panel.active .menu-row:nth-child(5){transition-delay:.20s}
+.menu-panel.active .menu-row:nth-child(6){transition-delay:.24s}
+.menu-panel.active .menu-row:nth-child(7){transition-delay:.28s}
+.menu-panel.active .menu-row:nth-child(8){transition-delay:.32s}
+.menu-panel.active .menu-row:nth-child(9){transition-delay:.36s}
+.menu-panel.active .menu-row:nth-child(10){transition-delay:.40s}
+.menu-panel.active .menu-row:nth-child(11){transition-delay:.44s}
+.menu-panel.active .menu-row:nth-child(12){transition-delay:.48s}
+.menu-panel.active .menu-row:nth-child(13){transition-delay:.52s}
+.menu-panel.active .menu-row:nth-child(14){transition-delay:.56s}
+.menu-panel.active .menu-row:nth-child(15){transition-delay:.60s}
+.menu-panel.active .menu-row:nth-child(16){transition-delay:.64s}
+
+/* Gallery items */
+.g-item{opacity:0;transform:scale(.95);transition:opacity .7s ease,transform .7s ease}
+.g-item.up{opacity:1;transform:scale(1)}
+.g-item:nth-child(1).up{transition-delay:.0s}
+.g-item:nth-child(2).up{transition-delay:.1s}
+.g-item:nth-child(3).up{transition-delay:.2s}
+.g-item:nth-child(4).up{transition-delay:.3s}
+.g-item:nth-child(5).up{transition-delay:.4s}
+
+/* Contact rows */
+.contact-row{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+.contact-row.up{opacity:1;transform:translateY(0)}
+.contact-row:nth-child(2).up{transition-delay:.1s}
+.contact-row:nth-child(3).up{transition-delay:.2s}
+.contact-row:nth-child(4).up{transition-delay:.3s}
+.contact-row:nth-child(5).up{transition-delay:.4s}
+
+/* About features */
+.about-feats .feat{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.about-feats.up .feat:nth-child(1){opacity:1;transform:translateY(0);transition-delay:.1s}
+.about-feats.up .feat:nth-child(2){opacity:1;transform:translateY(0);transition-delay:.2s}
+.about-feats.up .feat:nth-child(3){opacity:1;transform:translateY(0);transition-delay:.3s}
+.about-feats.up .feat:nth-child(4){opacity:1;transform:translateY(0);transition-delay:.4s}
+
+/* Section label slide */
+.sec-label{display:inline-block;overflow:hidden;position:relative}
+
+/* Parallax image */
+.about-img-main{transition:transform .1s linear}
+
+/* Number counter shimmer on badge */
+@keyframes shimmer{0%{opacity:.7}50%{opacity:1}100%{opacity:.7}}
+.about-badge{animation:shimmer 3s ease-in-out infinite}
+
+/* Footer stagger */
+.footer-inner>*{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
+.footer-inner.up>*:nth-child(1){opacity:1;transform:translateY(0);transition-delay:.05s}
+.footer-inner.up>*:nth-child(2){opacity:1;transform:translateY(0);transition-delay:.2s}
+.footer-inner.up>*:nth-child(3){opacity:1;transform:translateY(0);transition-delay:.35s}
+
+/* Hover lift on feat */
+.feat{transition:transform .3s ease}
+.feat:hover{transform:translateY(-4px)}
+
+/* Hover lift on soc-btn */
+.soc-btn{transition:all .3s ease}
+
+/* Menu tab bounce */
+.menu-tab{transition:all .25s cubic-bezier(.34,1.56,.64,1)}
+
+
+/* ─ NAVBAR ─ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  display:flex;align-items:center;justify-content:center;
+  padding:1.8rem 3rem;
+  transition:all .5s ease;
+}
+nav.scrolled{
+  background:rgba(248,242,232,.97);
+  backdrop-filter:blur(12px);
+  box-shadow:0 1px 0 rgba(184,132,26,.15);
+  padding:1rem 3rem;
+}
+.nav-links{display:flex;gap:3rem;list-style:none;align-items:center}
+.nav-links a{
+  font-size:.68rem;font-weight:500;letter-spacing:.22em;
+  text-transform:uppercase;color:rgba(255,255,255,.9);
+  text-decoration:none;position:relative;transition:color .3s;
+}
+nav.scrolled .nav-links a{color:var(--ink)}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-4px;left:0;
+  width:0;height:1px;background:var(--gold);transition:width .35s;
+}
+.nav-links a:hover::after{width:100%}
+.nav-links a:hover{color:var(--gold)}
+nav.scrolled .nav-links a:hover{color:var(--gold)}
+.nav-dot{width:3px;height:3px;border-radius:50%;background:var(--gold);opacity:.6}
+
+/* Hamburger */
+.hamburger{display:none;flex-direction:column;gap:6px;cursor:pointer;background:none;border:none;padding:4px;z-index:1001}
+.hamburger span{display:block;width:24px;height:1.5px;background:white;transition:.3s}
+nav.scrolled .hamburger span{background:var(--ink)}
+.mobile-menu{
+  display:none;position:fixed;inset:0;background:var(--cream);
+  z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;
+}
+.mobile-menu.open{display:flex}
+.mobile-menu a{
+  font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:400;
+  color:var(--ink);text-decoration:none;letter-spacing:.04em;transition:color .3s;
+}
+.mobile-menu a:hover{color:var(--gold)}
+.m-close{position:absolute;top:2rem;right:2rem;background:none;border:none;font-size:1.8rem;cursor:pointer;color:var(--ink)}
+
+/* ─ HERO ─ */
+#hero{position:relative;height:100vh;overflow:hidden}
+.hero-video-wrap{position:absolute;inset:0}
+.hero-video-wrap video{width:100%;height:100%;object-fit:cover}
+.hero-video-wrap::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to bottom,rgba(10,5,1,.5) 0%,rgba(10,5,1,.35) 50%,rgba(10,5,1,.6) 100%);
+}
+.hero-center{
+  position:relative;z-index:2;height:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:0 2rem;
+}
+.hero-logo-img{
+  width:clamp(260px,36vw,500px);
+  opacity:0;animation:fadeIn 1.6s .6s forwards;
+  filter:drop-shadow(0 8px 32px rgba(0,0,0,.5));
+}
+.hero-tagline{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1rem,2vw,1.4rem);
+  font-style:italic;font-weight:300;
+  color:rgba(255,255,255,.75);
+  letter-spacing:.06em;
+  margin-top:2rem;
+  opacity:0;animation:fadeUp 1s 1.2s forwards;
+}
+.hero-divider{
+  display:flex;align-items:center;gap:1.2rem;
+  margin:2rem auto;width:200px;
+  opacity:0;animation:fadeUp 1s 1.4s forwards;
+}
+.hero-divider::before,.hero-divider::after{content:'';flex:1;height:1px;background:rgba(184,132,26,.6)}
+.hero-divider span{color:var(--gold);font-size:.55rem}
+.hero-cta{
+  display:flex;gap:1.2rem;flex-wrap:wrap;justify-content:center;
+  opacity:0;animation:fadeUp 1s 1.6s forwards;
+}
+.btn-prim{
+  background:var(--gold);color:var(--white);
+  padding:.9rem 2.4rem;border:none;border-radius:1px;
+  font-family:'Montserrat',sans-serif;font-size:.65rem;
+  letter-spacing:.22em;text-transform:uppercase;font-weight:600;
+  text-decoration:none;cursor:pointer;
+  transition:background .3s,transform .2s,box-shadow .3s;
+  box-shadow:0 4px 20px rgba(184,132,26,.4);
+}
+.btn-prim:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 8px 30px rgba(184,132,26,.5)}
+.btn-ghost{
+  background:transparent;color:white;
+  padding:.9rem 2.4rem;border:1px solid rgba(255,255,255,.5);border-radius:1px;
+  font-family:'Montserrat',sans-serif;font-size:.65rem;
+  letter-spacing:.22em;text-transform:uppercase;font-weight:500;
+  text-decoration:none;cursor:pointer;
+  transition:all .3s;
+}
+.btn-ghost:hover{background:rgba(255,255,255,.1);border-color:white}
+.hero-scroll-ind{
+  position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:.6rem;
+  opacity:0;animation:fadeIn 1s 2.2s forwards;
+  cursor:pointer;
+}
+.hero-scroll-ind span{
+  font-size:.55rem;letter-spacing:.3em;text-transform:uppercase;
+  color:rgba(255,255,255,.5);font-weight:500;
+}
+.scroll-line{width:1px;height:50px;background:linear-gradient(to bottom,var(--gold),transparent);animation:scrollAnim 2s infinite}
+@keyframes scrollAnim{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ─ SECTION BASE ─ */
+.sec{padding:8rem 0}
+.container{max-width:1200px;margin:0 auto;padding:0 3rem}
+.sec-label{
+  display:inline-block;font-size:.6rem;letter-spacing:.35em;
+  text-transform:uppercase;color:var(--gold);font-weight:600;
+  margin-bottom:1.2rem;
+}
+.sec-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.4rem,5vw,3.8rem);font-weight:600;
+  color:var(--ink);line-height:1.1;
+}
+.sec-title em{font-style:italic;color:var(--gold)}
+.ornament{
+  display:flex;align-items:center;gap:1.2rem;
+  margin:1.8rem 0;
+}
+.ornament-line{flex:1;max-width:60px;height:1px;background:var(--stone)}
+.ornament span{color:var(--gold);font-size:.6rem}
+.ornament.center{justify-content:center}
+
+/* ─ CHI SIAMO ─ */
+#chisiamo{background:var(--white)}
+.about-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:8rem;align-items:center;
+}
+.about-imgs{position:relative}
+.about-img-main{
+  width:100%;height:500px;object-fit:cover;
+  display:block;
+}
+.about-img-accent{
+  position:absolute;bottom:-3rem;right:-3rem;
+  width:55%;height:280px;object-fit:cover;
+  border:6px solid var(--white);
+  box-shadow:0 20px 60px rgba(28,16,8,.15);
+}
+.about-badge{
+  position:absolute;top:2rem;left:-2rem;
+  width:100px;height:100px;border-radius:50%;
+  background:var(--ink);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:var(--gold);text-align:center;
+  box-shadow:0 8px 30px rgba(28,16,8,.3);
+  font-family:'Cormorant Garamond',serif;
+}
+.about-badge-num{font-size:2rem;font-weight:700;line-height:1}
+.about-badge-txt{font-size:.45rem;letter-spacing:.2em;text-transform:uppercase;margin-top:.2rem}
+.about-text p{
+  font-size:.95rem;line-height:2;color:var(--muted);
+  font-weight:300;margin-bottom:1.4rem;
+}
+.about-quote{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.5rem;font-style:italic;
+  color:var(--ink2);line-height:1.5;
+  border-left:2px solid var(--gold);
+  padding:1rem 0 1rem 1.8rem;
+  margin:2rem 0;
+}
+.about-feats{
+  display:flex;gap:2.5rem;margin-top:2rem;
+  padding-top:2rem;border-top:1px solid var(--cream2);
+}
+.feat{display:flex;flex-direction:column;gap:.3rem}
+.feat-icon{font-size:1.4rem}
+.feat-label{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.feat-val{font-size:.85rem;color:var(--ink);font-weight:500}
+
+/* ─ GALLERIA ─ */
+#galleria{background:var(--cream)}
+.gallery-intro{text-align:center;margin-bottom:4rem}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:1.6fr 1fr 1fr;
+  grid-template-rows:280px 280px;
+  gap:.6rem;
+}
+.g-item{overflow:hidden;position:relative;cursor:pointer}
+.g-item:first-child{grid-row:1/3}
+.g-item img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .8s ease;display:block;
+}
+.g-item:hover img{transform:scale(1.06)}
+.g-overlay{
+  position:absolute;inset:0;
+  background:rgba(28,16,8,0);
+  display:flex;align-items:flex-end;padding:1.5rem;
+  transition:background .4s;
+}
+.g-item:hover .g-overlay{background:rgba(28,16,8,.4)}
+.g-label{
+  font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;
+  color:white;opacity:0;transform:translateY(8px);
+  transition:all .4s;font-weight:500;
+}
+.g-item:hover .g-label{opacity:1;transform:translateY(0)}
+.gallery-more{
+  text-align:center;margin-top:3rem;
+}
+
+/* ─ MENU ─ */
+#menu{background:var(--ink);color:var(--cream)}
+.menu-header{text-align:center;margin-bottom:4rem}
+.menu-header .sec-title{color:var(--cream)}
+.menu-header .sec-label{color:var(--gold2)}
+.menu-tabs{
+  display:flex;justify-content:center;flex-wrap:wrap;gap:.5rem;
+  margin-bottom:4rem;
+}
+.menu-tab{
+  background:transparent;border:1px solid rgba(196,180,154,.25);
+  color:rgba(248,242,232,.5);
+  padding:.6rem 1.6rem;
+  font-family:'Montserrat',sans-serif;font-size:.6rem;
+  letter-spacing:.2em;text-transform:uppercase;font-weight:500;
+  cursor:pointer;border-radius:1px;transition:all .3s;white-space:nowrap;
+}
+.menu-tab:hover{color:var(--gold2);border-color:var(--gold)}
+.menu-tab.active{
+  background:var(--gold);color:var(--ink);
+  border-color:var(--gold);font-weight:600;
+}
+.menu-panel{display:none;animation:fadeIn .5s}
+.menu-panel.active{display:block}
+.menu-sec-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.6rem;color:var(--gold2);
+  margin-bottom:1.5rem;padding-bottom:.8rem;
+  border-bottom:1px solid rgba(196,180,154,.15);
+  font-weight:600;
+}
+.menu-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:0;
+  margin-bottom:3rem;
+}
+.menu-row{
+  display:flex;justify-content:space-between;align-items:baseline;
+  padding:1rem 1.2rem;
+  border-bottom:1px solid rgba(196,180,154,.08);
+  transition:background .25s;gap:1rem;
+}
+.menu-row:hover{background:rgba(196,180,154,.05)}
+.m-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.05rem;color:var(--cream);font-weight:600;
+}
+.m-desc{
+  font-size:.72rem;color:rgba(248,242,232,.45);
+  margin-top:.2rem;line-height:1.5;font-weight:300;
+}
+.m-price{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.1rem;color:var(--gold2);font-weight:600;
+  white-space:nowrap;
+}
+.menu-note{
+  font-size:.72rem;color:rgba(248,242,232,.3);
+  margin-top:1.5rem;font-style:italic;padding-top:1rem;
+  border-top:1px solid rgba(196,180,154,.1);
+}
+.suppl-wrap{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.suppl-card{
+  background:rgba(248,242,232,.04);border:1px solid rgba(196,180,154,.1);
+  padding:1.2rem 1.4rem;border-radius:1px;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.suppl-txt{font-size:.78rem;color:rgba(248,242,232,.5);line-height:1.5}
+.suppl-price{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--gold2);font-weight:600;white-space:nowrap}
+
+
+/* ─ PRENOTA ─ */
+#prenota{background:var(--cream);position:relative;overflow:hidden}
+#prenota::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 12% 15%,rgba(184,132,26,.12),transparent 32%),radial-gradient(circle at 88% 80%,rgba(45,29,16,.10),transparent 34%);
+  pointer-events:none;
+}
+.booking-wrap{position:relative;display:grid;grid-template-columns:.9fr 1.1fr;gap:4rem;align-items:start}
+.booking-copy{padding-top:1rem}
+.booking-copy p{font-size:.95rem;line-height:1.95;color:var(--muted);font-weight:300;max-width:520px;margin:1rem 0 0}
+.booking-pills{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:2rem}
+.booking-pill{
+  border:1px solid rgba(184,132,26,.35);color:var(--ink);
+  padding:.65rem .9rem;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;background:rgba(255,255,255,.45);
+}
+.booking-card{
+  background:var(--white);border:1px solid rgba(184,132,26,.16);
+  box-shadow:0 28px 90px rgba(28,16,8,.10);padding:2.4rem;
+}
+.booking-form{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.booking-field{display:flex;flex-direction:column;gap:.45rem}
+.booking-field.full{grid-column:1/-1}
+.booking-field label{font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.booking-field input,.booking-field select,.booking-field textarea{
+  width:100%;border:1px solid var(--stone);background:#fff;
+  padding:.9rem 1rem;font-family:'Montserrat',sans-serif;font-size:.82rem;color:var(--ink);outline:none;
+  transition:border-color .25s,box-shadow .25s;
+}
+.booking-field textarea{min-height:110px;resize:vertical;line-height:1.6}
+.booking-field input:focus,.booking-field select:focus,.booking-field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(184,132,26,.12)}
+.booking-submit{grid-column:1/-1;margin-top:.5rem;width:100%}
+.booking-note{grid-column:1/-1;font-size:.68rem;line-height:1.6;color:var(--muted);text-align:center;margin-top:.4rem}
+.booking-note a{color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(184,132,26,.45)}
+
+/* ─ CONTATTI ─ */
+#contatti{background:var(--white);padding:0}
+.contacts-wrap{display:grid;grid-template-columns:1fr 1fr}
+.contacts-info{
+  padding:8rem 5rem 8rem 6rem;
+  display:flex;flex-direction:column;gap:3rem;
+  background:var(--white);
+}
+.contact-row{display:flex;flex-direction:column;gap:.6rem}
+.contact-label{font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.contact-val{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.35rem;color:var(--ink);line-height:1.5;
+}
+.contact-val a{color:var(--ink);text-decoration:none;transition:color .3s}
+.contact-val a:hover{color:var(--gold)}
+.social-row{display:flex;gap:.8rem}
+.soc-btn{
+  width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--stone);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--ink);text-decoration:none;
+  transition:all .3s;
+}
+.soc-btn:hover{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.map-wrap{position:relative}
+.map-wrap iframe{width:100%;height:100%;border:none;display:block;min-height:600px}
+.map-wrap::before{
+  content:'';position:absolute;top:0;left:0;bottom:0;width:6px;
+  background:linear-gradient(to right,var(--white),transparent);z-index:1;
+}
+
+/* ─ FOOTER ─ */
+footer{
+  background:var(--ink2);color:rgba(248,242,232,.5);
+  padding:4rem 3rem 2.5rem;
+}
+.footer-inner{
+  max-width:1200px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr 1fr;gap:4rem;
+  padding-bottom:3rem;margin-bottom:2rem;
+  border-bottom:1px solid rgba(196,180,154,.1);
+}
+.footer-brand img{height:60px;margin-bottom:1.5rem;opacity:.9}
+.footer-brand p{font-size:.78rem;line-height:1.9;color:rgba(248,242,232,.4)}
+.footer-col-title{
+  font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--gold);font-weight:600;margin-bottom:1.4rem;
+}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:.8rem}
+.footer-links a{
+  font-size:.82rem;color:rgba(248,242,232,.45);
+  text-decoration:none;transition:color .3s;
+}
+.footer-links a:hover{color:var(--gold2)}
+.footer-info-item{
+  font-size:.82rem;color:rgba(248,242,232,.45);
+  margin-bottom:.8rem;line-height:1.6;
+}
+.footer-bottom{
+  max-width:1200px;margin:0 auto;
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:.68rem;color:rgba(248,242,232,.2);
+}
+
+/* ─ LIGHTBOX ─ */
+.lb{position:fixed;inset:0;background:rgba(10,5,2,.96);z-index:9000;display:none;align-items:center;justify-content:center;padding:2rem}
+.lb.open{display:flex}
+.lb img{max-width:90vw;max-height:88vh;object-fit:contain}
+.lb-close{position:absolute;top:1.5rem;right:2rem;background:none;border:none;color:white;font-size:2rem;cursor:pointer;opacity:.6;transition:opacity .3s}
+.lb-close:hover{opacity:1}
+
+/* ─ TOAST ─ */
+.toast{
+  position:fixed;bottom:2rem;right:2rem;
+  background:var(--ink);color:var(--cream);
+  padding:1rem 2rem;font-size:.8rem;z-index:9999;
+  transform:translateY(80px);opacity:0;transition:all .4s;
+  border-left:3px solid var(--gold);
+}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* ─ KEYFRAMES ─ */
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─ RESPONSIVE ─ */
+@media(max-width:1024px){
+  .about-grid,.contacts-wrap,.booking-wrap{grid-template-columns:1fr;gap:0}
+  .about-img-accent{display:none}
+  .about-badge{display:none}
+  .contacts-info{padding:5rem 3rem}
+  .booking-card{margin-top:3rem}
+  .map-wrap iframe{min-height:380px}
+  .footer-inner{grid-template-columns:1fr 1fr;gap:2.5rem}
+}
+@media(max-width:768px){
+  .container{padding:0 1.5rem}
+  .sec{padding:5rem 0}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .g-item:first-child{grid-row:auto;grid-column:1/-1}
+  .g-item:first-child img{height:260px}
+  .g-item img{height:200px}
+  .menu-grid{grid-template-columns:1fr}
+  .booking-form{grid-template-columns:1fr}
+  .booking-card{padding:1.6rem}
+  .suppl-wrap{grid-template-columns:1fr}
+  nav{padding:1.15rem .85rem;justify-content:center}
+  .nav-links{display:flex;gap:.72rem;align-items:center;justify-content:center;width:100%}
+  .nav-links a{font-size:.52rem;letter-spacing:.12em;white-space:nowrap}
+  .nav-dot{width:3px;height:3px;flex:0 0 3px}
+  .hamburger{display:none!important}
+  .mobile-menu{display:none!important}
+  .footer-inner{grid-template-columns:1fr;gap:2rem}
+  .footer-bottom{flex-direction:column;gap:.5rem;text-align:center}
+  .about-feats{flex-wrap:wrap;gap:1.5rem}
+  .hero-cta{flex-direction:column;align-items:center}
+  .menu-tabs{gap:.4rem}
+  .menu-tab{padding:.5rem 1rem;font-size:.55rem}
+}
+(max-width:380px){
+  nav{padding:1.05rem .55rem}
+  .nav-links{gap:.5rem}
+  .nav-links a{font-size:.48rem;letter-spacing:.09em}
+  .nav-dot{width:2.5px;height:2.5px;flex-basis:2.5px}
+}
+
+</style>
+<meta name="robots" content="noindex,follow"><script src="menu-catalog.js?v=18"></script><style>html{scroll-padding-top:115px}nav#nav{flex-direction:column;gap:6px;padding:8px 18px 12px;background:rgba(248,242,232,.98);color:var(--ink)}nav#nav.scrolled{padding:5px 18px 9px}.venue-switch{display:flex;align-items:center;justify-content:center;gap:22px;border-bottom:1px solid #b8841a40;width:100%;max-width:680px}.venue-switch a{font:500 11px/1.3 Montserrat,sans-serif;color:var(--ink);text-decoration:none;padding:12px 0;white-space:nowrap}.venue-switch a[aria-current=page]{border-bottom:2px solid var(--gold);font-weight:600}nav#nav .nav-links a{color:var(--ink)}.hero-center h1{color:white;font:italic 400 clamp(42px,8vw,95px)/1.1 'Cormorant Garamond',Georgia,serif;text-shadow:0 2px 20px #0008;margin-top:12px}.hero-video-wrap{background:url(crocifisso-media-3.jpg) center/cover no-repeat}.other-location{display:grid;grid-template-columns:1fr auto;align-items:center;gap:25px;padding:50px max(24px,8vw);background:var(--cream2);color:var(--ink)}.other-location span{font-size:10px;letter-spacing:.15em}.other-location h2{font:400 clamp(40px,6vw,78px)/1.1 'Cormorant Garamond',Georgia,serif;margin:8px 0}.other-location p{font-size:14px;line-height:1.6}.other-location a,.venue-phone{display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:var(--white);text-decoration:none;min-height:48px;padding:12px 22px;font-size:12px}.booking-card{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}.booking-preview-note{line-height:1.7;margin-bottom:18px}.booking-form[hidden]{display:none!important}.menu-row .m-price{white-space:nowrap}@media(max-width:768px){nav#nav{padding:4px 10px 9px}.venue-switch{gap:16px}.venue-switch a{font-size:10px;padding:12px 0}.nav-links a{font-size:.58rem!important}.other-location{grid-template-columns:1fr;padding:36px 24px}.other-location a{justify-self:start}html{scroll-padding-top:100px}.hero-center{padding:0 15px}.hero-center h1{font-size:clamp(40px,10vw,62px)}}@media(prefers-reduced-motion:reduce){.hero-video-wrap video{display:none}.hero-logo-img,.reveal,.reveal-left,.reveal-right{animation:none!important;opacity:1!important;transform:none!important}}</style></head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="nav"><div class="venue-switch" aria-label="Sedi Da Carmelo"><a href="index.html">Tutte le sedi</a><a href="crocifisso.html" aria-current="page">Al Crocifisso</a><a href="lungomare.html">Al Lungomare</a></div>
+  <ul class="nav-links">
+    <li><a href="#galleria">Galleria</a></li>
+    <div class="nav-dot"></div>
+    <li><a href="#menu">Menù</a></li>
+    <div class="nav-dot"></div>
+    <li><a href="#prenota">Prenota</a></li>
+    <div class="nav-dot"></div>
+    <li><a href="#contatti">Contatti</a></li>
+  </ul>
+  <button class="hamburger" id="hbg" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mob">
+  <button class="m-close" id="mClose">✕</button>
+  <a href="#galleria" class="mob-l">Galleria</a>
+  <a href="#menu" class="mob-l">Menù</a>
+  <a href="#prenota" class="mob-l">Prenota</a>
+  <a href="#contatti" class="mob-l">Contatti</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-video-wrap">
+    <video autoplay muted loop playsinline poster="crocifisso-media-3.jpg" preload="metadata">
+      <source src="crocifisso-media-1.mp4" type="video/mp4"/>
+    </video>
+  </div>
+  <div class="hero-center">
+    <img src="crocifisso-media-2.png" alt="Da Carmelo – Life's Flow" class="hero-logo-img"/><h1>Al Crocifisso</h1>
+  </div>
 </section>
-<section class="gallery section" id="galleria">
-<div class="gallery-heading"><h2 class="reveal" data-en="Gallery" data-it="Galleria">Galleria</h2><p class="demo-note" data-en="Atmospheres and inspiration" data-it="Atmosfere e ispirazioni" id="gallery-demo">Atmosfere e ispirazioni</p></div>
-<div class="gallery-grid" hidden="" id="gallery-grid"></div>
-<div class="gallery-empty reveal" id="gallery-empty"><div><p data-en="Coming soon" data-it="Disponibile a breve">Disponibile a breve</p></div></div>
+
+<!-- GALLERIA -->
+<section id="galleria" class="sec">
+<div class="container">
+  <div class="gallery-intro reveal">
+    <span class="sec-label">Atmosfera</span>
+    <h2 class="sec-title">Immagini che<br/>raccontano <em>sapori</em></h2>
+    <div class="ornament center"><div class="ornament-line"></div><span>◆</span><div class="ornament-line"></div></div>
+  </div>
+  <div class="gallery-grid">
+    <div class="g-item reveal" onclick="openLB('crocifisso-media-3.jpg')">
+      <img src="crocifisso-media-3.jpg" alt="La nostra sala"/>
+      <div class="g-overlay"><span class="g-label">La nostra sala</span></div>
+    </div>
+    <div class="g-item reveal" onclick="openLB('crocifisso-media-0.jpg')">
+      <img src="crocifisso-media-0.jpg" alt="Le nostre pizze"/>
+      <div class="g-overlay"><span class="g-label">Le nostre pizze</span></div>
+    </div>
+    <div class="g-item reveal" onclick="openLB('crocifisso-media-4.jpg')">
+      <img src="crocifisso-media-4.jpg" alt="I nostri piatti"/>
+      <div class="g-overlay"><span class="g-label">I nostri piatti</span></div>
+    </div>
+    <div class="g-item reveal" onclick="openLB('crocifisso-media-5.jpg')">
+      <img src="crocifisso-media-5.jpg" alt="La cantina"/>
+      <div class="g-overlay"><span class="g-label">La cantina</span></div>
+    </div>
+    <div class="g-item reveal" onclick="openLB('crocifisso-media-6.jpg')">
+      <img src="crocifisso-media-6.jpg" alt="Esperienze uniche"/>
+      <div class="g-overlay"><span class="g-label">Esperienze uniche</span></div>
+    </div>
+  </div>
+</div>
 </section>
-<section class="menu section" id="menu">
-<div class="menu-layout"><div class="menu-title reveal"><h2 data-en="Menu" data-it="Menù">Menù</h2></div><div class="menu-content reveal"><div id="menu-empty"><p class="menu-note" data-en="Coming soon" data-it="Disponibile a breve">Disponibile a breve</p></div><div hidden="" id="menu-data"><p class="demo-note" data-en="Menu from Da Carmelo al Crocifisso" data-it="Menù di Da Carmelo al Crocifisso" id="menu-demo">Menù di Da Carmelo al Crocifisso</p><div aria-label="Menu categories" class="tabs" id="menu-tabs" role="group"></div><div id="menu-items"></div><p class="demo-note" data-en="Cover charge €2.00 · *Frozen product" data-it="Coperto €2,00 · *Prodotto surgelato" id="menu-footnote">Coperto €2,00 · *Prodotto surgelato</p></div></div></div>
+
+<!-- MENU -->
+<section id="menu" class="sec">
+<div class="container">
+  <div class="menu-header reveal">
+    <span class="sec-label">La nostra cucina</span>
+    <h2 class="sec-title" style="color:var(--cream)">Il <em>Menù</em></h2>
+    <div class="ornament center" style="--stone:rgba(196,180,154,.3)"><div class="ornament-line" style="background:rgba(196,180,154,.3)"></div><span>◆</span><div class="ornament-line" style="background:rgba(196,180,154,.3)"></div></div>
+    <p style="color:rgba(248,242,232,.35);font-size:.8rem;margin-top:1rem"><span id="croc-cover">Coperto €2,00</span> &nbsp;·&nbsp; *Prodotto surgelato</p>
+  </div>
+
+  <div class="menu-tabs reveal">
+    <button class="menu-tab active" data-p="classiche">Pizze Classiche</button>
+    <button class="menu-tab" data-p="speciali">Pizze Speciali</button>
+    <button class="menu-tab" data-p="focacce">Focacce</button>
+    <button class="menu-tab" data-p="panozzi">Panozzi</button>
+    <button class="menu-tab" data-p="fritti">Fritti</button>
+    <button class="menu-tab" data-p="dolci">Dolci</button>
+  </div>
+
+  <!-- CLASSICHE -->
+  <div class="menu-panel active" id="p-classiche">
+    <div class="menu-grid">
+      <div class="menu-row"><div><div class="m-name">Russa</div><div class="m-desc">Pomodoro, basilico, olio evo</div></div><div class="m-price">€7</div></div>
+      <div class="menu-row"><div><div class="m-name">Biancaneve</div><div class="m-desc">Mozzarella, olio evo</div></div><div class="m-price">€7</div></div>
+      <div class="menu-row"><div><div class="m-name">Margherita</div><div class="m-desc">Pomodoro, mozzarella, basilico, olio evo</div></div><div class="m-price">€8</div></div>
+      <div class="menu-row"><div><div class="m-name">Bufala</div><div class="m-desc">Pomodoro, mozzarella di bufala, olio evo, basilico</div></div><div class="m-price">€10</div></div>
+      <div class="menu-row"><div><div class="m-name">Calzone</div><div class="m-desc">Pomodoro, mozzarella, prosciutto cotto, basilico, olio evo</div></div><div class="m-price">€10</div></div>
+      <div class="menu-row"><div><div class="m-name">Norma</div><div class="m-desc">Pomodoro, mozzarella, melanzane, ricotta salata, basilico, olio evo</div></div><div class="m-price">€10</div></div>
+      <div class="menu-row"><div><div class="m-name">Romana</div><div class="m-desc">Pomodoro, mozzarella, acciughe, olive, olio evo</div></div><div class="m-price">€10</div></div>
+      <div class="menu-row"><div><div class="m-name">Tonno &amp; Cipolla</div><div class="m-desc">Pomodoro, mozzarella, tonno, cipolla, basilico</div></div><div class="m-price">€10</div></div>
+      <div class="menu-row"><div><div class="m-name">4 Formaggi</div><div class="m-desc">Mozzarella, provola affumicata, tuma, gorgonzola, olio evo</div></div><div class="m-price">€12</div></div>
+      <div class="menu-row"><div><div class="m-name">4 Stagioni</div><div class="m-desc">Pomodoro, mozzarella, prosciutto cotto, funghi freschi, olive, carciofi, olio evo</div></div><div class="m-price">€12</div></div>
+      <div class="menu-row"><div><div class="m-name">Parmigiana</div><div class="m-desc">Pomodoro, mozzarella, prosciutto cotto, melanzane, uovo, grana padano, basilico, olio evo</div></div><div class="m-price">€12</div></div>
+      <div class="menu-row"><div><div class="m-name">Capricciosa</div><div class="m-desc">Pomodoro, mozzarella, piselli*, olive, funghi freschi, uovo, prosciutto cotto, olio evo</div></div><div class="m-price">€12</div></div>
+      <div class="menu-row"><div><div class="m-name">007</div><div class="m-desc">Pomodoro, mozzarella, piselli*, olive, würstel, funghi freschi, uovo, prosciutto cotto, olio evo</div></div><div class="m-price">€12</div></div>
+      <div class="menu-row"><div><div class="m-name">Giudecca</div><div class="m-desc">Pomodoro, mozzarella, würstel, patatine*, svizzero</div></div><div class="m-price">€10</div></div>
+    </div>
+    <p class="menu-note">Disponibile anche impasto senza glutine (+€3) e impasto integrale (+€2)</p>
+  </div>
+
+  <!-- SPECIALI -->
+  <div class="menu-panel" id="p-speciali">
+    <div class="menu-grid">
+      <div class="menu-row"><div><div class="m-name">Cavour</div><div class="m-desc">Tuma, acciughe, indivia, pomodoro ciliegino, sale, origano, olio evo</div></div><div class="m-price">€13</div></div>
+      <div class="menu-row"><div><div class="m-name">Umberto</div><div class="m-desc">Mozzarella, patate al forno, salsiccia, olio evo</div></div><div class="m-price">€13</div></div>
+      <div class="menu-row"><div><div class="m-name">Giudecca</div><div class="m-desc">Mozzarella, crema di carciofi, pancetta arrotolata, carciofi, mollica saporita, rucola</div></div><div class="m-price">€13</div></div>
+      <div class="menu-row"><div><div class="m-name">Gargallo</div><div class="m-desc">Mozzarella, funghi freschi, pomodoro ciliegino, speck, rucola, olio evo</div></div><div class="m-price">€13</div></div>
+      <div class="menu-row"><div><div class="m-name">Matteotti</div><div class="m-desc">Mozzarella, stracciatella, mortadella, granella di pistacchio, olio evo</div></div><div class="m-price">€13</div></div>
+      <div class="menu-row"><div><div class="m-name">Savoia</div><div class="m-desc">Pomodoro, mozzarella, funghi porcini, salsiccia, peperoni arrosto, cipolla, basilico, olio evo</div></div><div class="m-price">€13</div></div>
+      <div class="menu-row"><div><div class="m-name">Dione</div><div class="m-desc">Mozzarella, crema di zucca, provola affumicata, speck, basilico, olio evo</div></div><div class="m-price">€13</div></div>
+      <div class="menu-row"><div><div class="m-name">Mirabella</div><div class="m-desc">Pomodoro, svizzero, pomodoro ciliegino, grana padano, basilico, olio evo</div></div><div class="m-price">€10</div></div>
+      <div class="menu-row"><div><div class="m-name">Amalfitania</div><div class="m-desc">Mozzarella, caponata, pomodoro ciliegino, mollica saporita, basilico</div></div><div class="m-price">€12</div></div>
+      <div class="menu-row"><div><div class="m-name">Galilei</div><div class="m-desc">Mozzarella, funghi porcini, funghi freschi, radicchio, scaglie di grana padano, olio evo</div></div><div class="m-price">€12</div></div>
+      <div class="menu-row"><div><div class="m-name">Mergulensi</div><div class="m-desc">Mozzarella di bufala, ricotta, zucchine e melanzane grigliate, pancetta arrotolata, noci, basilico, olio evo</div></div><div class="m-price">€13</div></div>
+      <div class="menu-row"><div><div class="m-name">Roma</div><div class="m-desc">Pomodoro, mozzarella, salame piccante, tuma, cipolla, olio evo</div></div><div class="m-price">€12</div></div>
+      <div class="menu-row"><div><div class="m-name">Coronati</div><div class="m-desc">Mozzarella, gorgonzola, radicchio, prosciutto crudo, scaglie di grana padano, olio evo</div></div><div class="m-price">€13</div></div>
+      <div class="menu-row"><div><div class="m-name">Crocifisso</div><div class="m-desc">Mozzarella, salmone affumicato, stracciatella, basilico, olio evo</div></div><div class="m-price">€15</div></div>
+      <div class="menu-row"><div><div class="m-name">Resalibera</div><div class="m-desc">Mozzarella, gambero* marinato, mollica saporita</div></div><div class="m-price">€18</div></div>
+      <div class="menu-row"><div><div class="m-name">Gemmellaro</div><div class="m-desc">Mozzarella, salsiccia, broccoletti*, olive, pomodori secchi</div></div><div class="m-price">€10</div></div>
+    </div>
+  </div>
+
+  <!-- FOCACCE -->
+  <div class="menu-panel" id="p-focacce">
+    <div class="menu-grid">
+      <div class="menu-row"><div><div class="m-name">Focaccia</div><div class="m-desc">Sale, origano, olio evo</div></div><div class="m-price">€5</div></div>
+      <div class="menu-row"><div><div class="m-name">Galilei</div><div class="m-desc">Tuma di capra a latte crudo bio, acciughe</div></div><div class="m-price">€8</div></div>
+      <div class="menu-row"><div><div class="m-name">Graziella</div><div class="m-desc">Mozzarella, salame piccante, olive</div></div><div class="m-price">€8</div></div>
+      <div class="menu-row"><div><div class="m-name">Del Teatro</div><div class="m-desc">Bresaola, rucola, scaglie di parmigiano, olio evo</div></div><div class="m-price">€10</div></div>
+      <div class="menu-row"><div><div class="m-name">Nizza</div><div class="m-desc">Bufala, ciliegino, lattuga, olio evo</div></div><div class="m-price">€10</div></div>
+      <div class="menu-row"><div><div class="m-name">Logoteta</div><div class="m-desc">Mozzarella, gorgonzola, speck di suino nero siciliano, noci, miele</div></div><div class="m-price">€12</div></div>
+      <div class="menu-row"><div><div class="m-name">Lanza</div><div class="m-desc">Philadelphia, mortadella del Chiaramontano, pistacchio</div></div><div class="m-price">€12</div></div>
+    </div>
+  </div>
+
+  <!-- PANOZZI -->
+  <div class="menu-panel" id="p-panozzi">
+    <p style="color:rgba(248,242,232,.35);font-size:.8rem;margin-bottom:1.5rem;font-style:italic">Ogni panozzo è servito con il suo contorno indicato.</p>
+    <div class="menu-grid">
+      <div class="menu-row"><div><div class="m-name">Apollonion</div><div class="m-desc">Polpette al sugo · patate fresche fritte</div></div><div class="m-price">€8</div></div>
+      <div class="menu-row"><div><div class="m-name">Pancali</div><div class="m-desc">Frittata di patate e cipolla · insalata di pomodoro</div></div><div class="m-price">€8</div></div>
+      <div class="menu-row"><div><div class="m-name">Mazzini</div><div class="m-desc">Melanzane, zucchine e peperoni arrosto · pomodoro fresco e burrata</div></div><div class="m-price">€8</div></div>
+      <div class="menu-row"><div><div class="m-name">Dei Mille</div><div class="m-desc">Hamburger, tuma, lattuga · patate fresche fritte</div></div><div class="m-price">€8</div></div>
+      <div class="menu-row"><div><div class="m-name">Maniace</div><div class="m-desc">Straccetti di pollo allo spiedo, lattuga, pomodoro, cipolla, salsa di Carmelo · patate fresche fritte</div></div><div class="m-price">€8</div></div>
+      <div class="menu-row"><div><div class="m-name">Conciliazione</div><div class="m-desc">Carne di cavallo, tuma di capra a latte crudo bio, pomodoro secco · patate fresche fritte</div></div><div class="m-price">€9</div></div>
+      <div class="menu-row"><div><div class="m-name">Giudecca</div><div class="m-desc">Mozzarella, bresaola, scaglie di parmigiano, rucola · insalata di ciliegino</div></div><div class="m-price">€9</div></div>
+      <div class="menu-row"><div><div class="m-name">Giaracà</div><div class="m-desc">Salsiccia, tuma di capra a latte crudo bio, friarielli o broccoli*, olive, pomodoro secco · verdure ripassate</div></div><div class="m-price">€10</div></div>
+      <div class="menu-row"><div><div class="m-name">Aretusa</div><div class="m-desc">Mozzarella, cocktail di gambero*, lattuga · insalatina d'arance</div></div><div class="m-price">€10</div></div>
+    </div>
+  </div>
+
+  <!-- FRITTI -->
+  <div class="menu-panel" id="p-fritti">
+    <div class="menu-sec-title">Fritti</div>
+    <div class="menu-grid">
+      <div class="menu-row"><div><div class="m-name">Patatine*</div></div><div class="m-price">€3,50</div></div>
+      <div class="menu-row"><div><div class="m-name">Panelle*</div></div><div class="m-price">€5</div></div>
+    </div>
+  </div>
+
+  <!-- DOLCI -->
+  <div class="menu-panel" id="p-dolci">
+    <div class="menu-sec-title">Dolci</div>
+    <div class="menu-grid">
+      <div class="menu-row"><div><div class="m-name">Cannolo di Ricotta</div><div class="m-desc">Il classico siciliano</div></div><div class="m-price">€5</div></div>
+      <div class="menu-row"><div><div class="m-name">Tiramisù</div></div><div class="m-price">€5</div></div>
+      <div class="menu-row"><div><div class="m-name">Panna Cotta al Caramello Salato</div><div class="m-desc">Senza zucchero e senza lattosio</div></div><div class="m-price">€5</div></div>
+      <div class="menu-row"><div><div class="m-name">Siciliana alla Nutella</div></div><div class="m-price">€5</div></div>
+      <div class="menu-row"><div><div class="m-name">Gelato Homemade</div><div class="m-desc">Senza zucchero e senza lattosio</div></div><div class="m-price">€5</div></div>
+      <div class="menu-row"><div><div class="m-name">Pizza con Nutella</div></div><div class="m-price">€10</div></div>
+      <div class="menu-row"><div><div class="m-name">Pizza con Crema di Pistacchio</div></div><div class="m-price">€12</div></div>
+    </div>
+  </div>
+
+</div>
 </section>
-<section class="booking section" id="prenota"><div class="booking-layout"><div class="booking-intro reveal"><h2 data-en="Reservations" data-it="Prenotazioni">Prenotazioni</h2><div class="booking-details"><div class="booking-detail"><h3 data-it="Orari" data-en="Opening hours">Orari</h3><div id="hours">Tutti i giorni · 12:00 – 00:00</div><div id="hours-pending" hidden data-it="In aggiornamento" data-en="To be confirmed">In aggiornamento</div></div><div class="booking-detail"><h3 data-it="Posizione" data-en="Location">Posizione</h3><address>Via del Crocifisso 44/46<br>96100 Siracusa (SR), Italia</address><a class="booking-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Via%20del%20Crocifisso%2044%2F46%2C%2096100%20Siracusa%2C%20Italia" target="_blank" rel="noopener" data-it="Indicazioni stradali ↗" data-en="Get directions ↗">Indicazioni stradali ↗</a></div><div class="booking-detail"><h3 data-it="Contatti" data-en="Contact">Contatti</h3><a class="booking-number" href="tel:+3909311385898">+39 0931 138 5898</a><a class="booking-link" href="https://www.instagram.com/dacarmelortigia?igsh=bXdqb3Exa2x4YTVq" target="_blank" rel="noopener">Instagram ↗</a></div></div></div><div class="booking-panel reveal"><div hidden="" id="booking-offline"><h3 data-it="Prenota il tuo tavolo" data-en="Book your table">Prenota il tuo tavolo</h3><p data-it="Contattaci per verificare la disponibilità." data-en="Contact us to check availability.">Contattaci per verificare la disponibilità.</p><a class="phone" href="tel:+3909311385898">+39 0931 138 5898</a><a class="button primary" data-en="Book by phone" data-it="Prenota per telefono" href="tel:+3909311385898">Prenota per telefono</a></div>
-<form id="booking-form"><div hidden aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"/></label></div><p class="demo-note" data-en="Online reservations available soon. For now, please book by phone." data-it="Prenotazioni online disponibili a breve. Per ora prenota telefonicamente." id="booking-demo">Prenotazioni online disponibili a breve. Per ora prenota telefonicamente.</p><div class="form-grid"><label><span data-en="Full name" data-it="Nome e cognome">Nome e cognome</span><input autocomplete="name" maxlength="150" name="customer_name" required=""/></label><label><span data-en="Phone" data-it="Telefono">Telefono</span><input autocomplete="tel" maxlength="35" name="phone" required="" type="tel"/></label><label><span>Email</span><input autocomplete="email" maxlength="150" name="email" required="" type="email"/></label><label><span data-en="Guests" data-it="Persone">Persone</span><select name="guests" required=""><option data-en="Select" data-it="Seleziona" value="">Seleziona</option></select></label><label><span data-en="Date" data-it="Data">Data</span><input maxlength="10" name="booking_date" required="" type="date"/></label><label><span data-en="Time" data-it="Orario">Orario</span><select name="booking_time" required=""><option data-en="Select" data-it="Seleziona" value="">Seleziona</option></select></label><label class="full"><span data-en="Notes" data-it="Note">Note</span><textarea maxlength="500" name="notes" rows="2"></textarea></label></div><p class="privacy-link" hidden=""><a data-en="Privacy notice" data-it="Informativa privacy" href="" id="privacy-link">Informativa privacy</a></p><div class="booking-actions"><button class="button primary" data-en="Send request" data-it="Invia richiesta" type="submit" disabled>Invia richiesta</button><p class="demo-note" id="booking-call"><a class="booking-link" href="tel:+3909311385898" data-en="Book by phone: +39 0931 138 5898" data-it="Prenota per telefono: +39 0931 138 5898">Prenota per telefono: +39 0931 138 5898</a></p></div><p aria-live="polite" id="form-status" role="status"></p></form></div></div></section><section class="cross-venue"><div><p data-it="Due sedi, un’unica identità." data-en="Two locations, one identity.">Due sedi, un’unica identità.</p><h2 data-it="Non trovi posto?" data-en="Can't find a table?">Non trovi posto?</h2></div><div><p data-it="Verifica la disponibilità anche nell'altro locale." data-en="Check availability at our other restaurant.">Verifica la disponibilità anche nell'altro locale.</p><a class="button outline" data-page="lungomare.html#prenota" href="lungomare.html#prenota">Al Lungomare →</a></div></section>
-<section class="contact section" id="contatti"><div class="contact-layout"><div class="contact-copy reveal"><h2 data-en="Contact" data-it="Contatti">Contatti</h2><address>Da Carmelo Lungomare<br/>Via del Crocifisso 44/46<br/>96100 Siracusa (SR), Italia</address><a class="contact-tel" href="tel:+3909311385898">+39 0931 138 5898</a><div class="contact-links"><a data-en="Get directions ↗" data-it="Indicazioni stradali ↗" href="https://www.google.com/maps/dir/?api=1&amp;destination=Via%20del%20Crocifisso%2044%2F46%2C%2096100%20Siracusa%2C%20Italia" rel="noopener" target="_blank">Indicazioni stradali ↗</a><a href="https://www.instagram.com/dacarmelortigia?igsh=bXdqb3Exa2x4YTVq" rel="noopener" target="_blank">Instagram ↗</a></div></div><div class="map-box reveal" id="map-box"><iframe title="Google Maps – Via del Crocifisso 44/46, Siracusa" src="https://www.google.com/maps?q=Via%20del%20Crocifisso%2044%2F46%2C%2096100%20Siracusa%2C%20Italia&amp;output=embed" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div></section>
-</main>
-<footer class="footer"><div class="footer-main"><div class="footer-brand"><img alt="Da Carmelo – Life's Flow" src="logo.png"/><span>CROCIFISSO</span></div><div><a data-en="Gallery" data-it="Galleria" href="#galleria">Galleria</a><a data-en="Menu" data-it="Menù" href="#menu">Menù</a><a data-en="Book" data-it="Prenota" href="#prenota">Prenota</a><a data-en="Contact" data-it="Contatti" href="#contatti">Contatti</a></div><div><a data-page="lungomare.html" href="lungomare.html">Da Carmelo Al Lungomare →</a><a data-page="index.html" href="index.html" data-it="Tutte le sedi" data-en="Both locations">Tutte le sedi</a><a href="https://www.instagram.com/dacarmelortigia?igsh=bXdqb3Exa2x4YTVq" rel="noopener" target="_blank">Instagram ↗</a><a href="tel:+3909311385898">+39 0931 138 5898</a></div></div><div class="footer-bottom"><span>© 2026 Da Carmelo Lungomare</span></div></footer>
-<a class="mobile-book button" data-en="Book" data-it="Prenota" href="#prenota">Prenota</a>
-<dialog id="lightbox"><button aria-label="Close" id="close-lightbox" type="button">×</button><img alt="" id="lightbox-image"/></dialog>
-</body></html>
+
+
+<!-- PRENOTA -->
+<section id="prenota" class="sec">
+  <div class="container booking-wrap">
+    <div class="booking-copy reveal-left">
+      <span class="sec-label">Prenotazioni</span>
+      <h2 class="sec-title">Prenota<br/><em>il tuo tavolo</em></h2>
+      <div class="ornament"><div class="ornament-line"></div><span>◆</span></div>
+      <p>Prenota il tuo tavolo al Crocifisso. Per verificare orari e disponibilità contattaci telefonicamente.</p>
+    </div>
+
+    <div class="booking-card reveal-right">
+      <div class="booking-preview-note">Contattaci per verificare la disponibilità al Crocifisso.</div><a class="venue-phone" href="tel:+3909311385898">Prenota per telefono · 0931 138 5898</a><form id="prenotaForm" class="booking-form" hidden>
+        <div class="booking-field">
+          <label for="nome">Nome</label>
+          <input id="nome" name="customer_name" type="text" autocomplete="name" required placeholder="Nome e cognome"/>
+        </div>
+        <div class="booking-field">
+          <label for="telefono">Telefono</label>
+          <input id="telefono" name="phone" type="tel" autocomplete="tel" required placeholder="Es. 333 123 4567"/>
+        </div>
+        <div class="booking-field full">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required placeholder="nome@email.com"/>
+        </div>
+        <div class="booking-field">
+          <label for="data">Data</label>
+          <input id="data" name="booking_date" type="date" required/>
+        </div>
+        <div class="booking-field">
+          <label for="ora">Orario</label>
+          <select id="ora" name="booking_time" required>
+            <option value="">Seleziona</option>
+            <option>12:00</option><option>12:30</option><option>13:00</option><option>13:30</option><option>14:00</option>
+            <option>19:00</option><option>19:30</option><option>20:00</option><option>20:30</option><option>21:00</option><option>21:30</option><option>22:00</option><option>22:30</option>
+          </select>
+        </div>
+        <div class="booking-field">
+          <label for="persone">Persone</label>
+          <select id="persone" name="guests" required>
+            <option value="">Seleziona</option>
+            <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11+</option>
+          </select>
+        </div>
+        <div class="booking-field full">
+          <label for="note">Note</label>
+          <textarea id="note" name="notes" placeholder="Allergie, richieste particolari o occasioni speciali"></textarea>
+        </div>
+        <button type="submit" class="btn-prim booking-submit">Invia richiesta</button>
+        <p class="booking-note">Per richieste last-minute chiama <a href="tel:09311385898">0931 138 5898</a>.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="other-location"><div><span>DA CARMELO · ORTIGIA</span><h2>Non trovi posto?</h2><p>Scopri anche Da Carmelo al Lungomare e verifica la disponibilità.</p></div><a href="lungomare.html#prenota">Al Lungomare →</a></section>
+<!-- CONTATTI -->
+<section id="contatti">
+  <div class="contacts-wrap">
+    <div class="contacts-info reveal-left">
+      <div>
+        <span class="sec-label">Vieni a trovarci</span>
+        <h2 class="sec-title">Dove<br/><em>Siamo</em></h2>
+        <div class="ornament"><div class="ornament-line"></div><span>◆</span></div>
+      </div>
+      <div class="contact-row reveal">
+        <span class="contact-label">Indirizzo</span>
+        <div class="contact-val">
+          <a href="https://maps.google.com/?q=Da+Carmelo+Siracusa" target="_blank">
+            Via del Crocifisso 44/46<br/>Ortigia, 96100 Siracusa SR
+          </a>
+        </div>
+      </div>
+      <div class="contact-row reveal">
+        <span class="contact-label">Telefono</span>
+        <div class="contact-val"><a href="tel:09311385898">0931 138 5898</a></div>
+      </div>
+      <div class="contact-row reveal">
+        <span class="contact-label">Orari</span>
+        <div class="contact-val">Tutti i giorni<br/>12:00 – 00:00</div>
+      </div>
+      <div class="contact-row reveal">
+        <span class="contact-label">Seguici</span>
+        <div class="social-row">
+          <a href="https://www.instagram.com/dacarmelortigia?igsh=bXdqb3Exa2x4YTVq" target="_blank" rel="noopener" class="soc-btn" aria-label="Instagram Da Carmelo">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="map-wrap">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153!2d15.2955605!3d37.0600228!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1313cde7306df2a1%3A0xb885cc978a97ae67!2sDa%20Carmelo!5e0!3m2!1sit!2sit!4v1681234567890"
+        allowfullscreen loading="eager" referrerpolicy="no-referrer-when-downgrade" title="Da Carmelo mappa"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner reveal">
+    <div class="footer-brand">
+      <img src="crocifisso-media-2.png" alt="Da Carmelo"/>
+      <p>Cucina siciliana tradizionale e pizzeria artigianale nel cuore di Ortigia. Drink · Feel · Eat.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Navigazione</div><ul class="footer-links"><li><a href="index.html">Tutte le sedi</a></li><li><a href="lungomare.html">Al Lungomare</a></li></ul>
+      <ul class="footer-links">
+        <li><a href="#galleria">Galleria</a></li>
+        <li><a href="#menu">Menù</a></li>
+        <li><a href="#prenota">Prenota</a></li>
+        <li><a href="#contatti">Contatti</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Informazioni</div>
+      <div class="footer-info-item">Via del Crocifisso 44/46<br/>Ortigia, 96100 Siracusa SR</div>
+      <div class="footer-info-item"><a href="tel:09311385898" style="color:inherit;text-decoration:none">0931 138 5898</a></div>
+      <div class="footer-info-item">Tutti i giorni · 12:00 – 00:00</div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Da Carmelo – Life's Flow · Tutti i diritti riservati</span>
+    <span>Ortigia, Siracusa</span>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lb" id="lb" onclick="closeLB(event)">
+  <button class="lb-close" onclick="closeLB()">✕</button>
+  <img src="" id="lbImg" alt=""/>
+</div>
+
+<div class="toast" id="toast">✓ Grazie, ti contatteremo presto.</div>
+
+<script>
+// NAVBAR
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 80));
+
+// MOBILE
+document.getElementById('hbg').onclick = () => document.getElementById('mob').classList.add('open');
+document.getElementById('mClose').onclick = () => document.getElementById('mob').classList.remove('open');
+document.querySelectorAll('.mob-l').forEach(a => a.addEventListener('click', () => document.getElementById('mob').classList.remove('open')));
+
+// MENU TABS
+document.querySelectorAll('.menu-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    const p = document.getElementById('p-' + tab.dataset.p);
+    if(p) p.classList.add('active');
+  });
+});
+
+// LIGHTBOX
+function openLB(src) {
+  document.getElementById('lbImg').src = src;
+  document.getElementById('lb').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLB(e) {
+  if(!e || e.target !== document.getElementById('lbImg')) {
+    document.getElementById('lb').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+}
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeLB(); });
+
+// Anteprima: nessuna richiesta reale al gestionale.
+const prenotaForm=document.getElementById('prenotaForm');prenotaForm.addEventListener('submit',e=>e.preventDefault());prenotaForm.querySelectorAll('input,select,textarea,button').forEach(el=>el.disabled=true);
+// Il catalogo comune mantiene i contenuti originali; le righe statiche rimangono come fallback.
+const menu=window.getDaCarmeloMenu('crocifisso');document.getElementById('croc-cover').textContent='Coperto '+(window.DA_CARMELO_MENU.venues.crocifisso.coverCharge||'da confermare');
+const make=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n};
+for(const cat of menu){const grid=document.querySelector('#p-'+cat.id+' .menu-grid');if(!grid)continue;grid.replaceChildren();for(const item of cat.items){const row=make('div','menu-row'),copy=make('div');copy.append(make('div','m-name',item.name.it));if(item.description.it)copy.append(make('div','m-desc',item.description.it));row.append(copy,make('div','m-price',item.price));grid.append(row)}}
+// SCROLL REVEAL
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('up'); observer.unobserve(e.target); } });
+}, {threshold:.12});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
