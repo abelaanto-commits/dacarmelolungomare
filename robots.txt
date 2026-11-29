@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+# Anteprima: la pagina contiene noindex. Aggiungere Sitemap al lancio.
