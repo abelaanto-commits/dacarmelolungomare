@@ -725,15 +725,10 @@ window.DA_CARMELO_MENU = {
     "lungomare": {
       "overrides": {
         "classiche-14": {
-          "name": {
-            "it": "Giudecca",
-            "en": "Giudecca"
-          },
           "description": {
             "it": "Pomodoro, mozzarella, würstel, patatine, svizzero",
             "en": "tomato, mozzarella, frankfurter, fries, Swiss cheese"
-          },
-          "price": "€10"
+          }
         },
         "fritti-1": {
           "name": {
@@ -743,8 +738,7 @@ window.DA_CARMELO_MENU = {
           "description": {
             "it": "Di nostra produzione",
             "en": "Homemade"
-          },
-          "price": "€3,50"
+          }
         },
         "fritti-2": {
           "name": {
@@ -754,8 +748,7 @@ window.DA_CARMELO_MENU = {
           "description": {
             "it": "Di nostra produzione",
             "en": "Homemade"
-          },
-          "price": "€5"
+          }
         }
       },
       "coverCharge": null,
