@@ -1,4 +1,3 @@
-/* Sostituire contenuti dimostrativi e confermare orari prima della pubblicazione. */
 window.LUNGOMARE = {
   "showOpening": true,
   "video": "hero.mp4",
@@ -203,8 +202,8 @@ window.LUNGOMARE = {
             "en": "Giudecca"
           },
           "description": {
-            "it": "Pomodoro, mozzarella, würstel, patatine*, svizzero",
-            "en": "tomato, mozzarella, frankfurter, fries*, Swiss cheese"
+            "it": "Pomodoro, mozzarella, würstel, patatine, svizzero",
+            "en": "tomato, mozzarella, frankfurter, fries, Swiss cheese"
           },
           "price": "€10"
         }
@@ -594,23 +593,23 @@ window.LUNGOMARE = {
       "items": [
         {
           "name": {
-            "it": "Patatine*",
-            "en": "Fries*"
+            "it": "Patatine",
+            "en": "Fries"
           },
           "description": {
-            "it": "",
-            "en": ""
+            "it": "Di nostra produzione",
+            "en": "Homemade"
           },
           "price": "€3,50"
         },
         {
           "name": {
-            "it": "Panelle*",
-            "en": "Chickpea fritters*"
+            "it": "Panelle",
+            "en": "Chickpea fritters"
           },
           "description": {
-            "it": "",
-            "en": ""
+            "it": "Di nostra produzione",
+            "en": "Homemade"
           },
           "price": "€5"
         }
@@ -703,8 +702,11 @@ window.LUNGOMARE = {
     }
   ],
   "demoGallery": true,
-  "demoMenu": true,
-  "hours": {"it": "Tutti i giorni · 12:00 – 00:00", "en": "Every day · 12:00 – 00:00"},
+  "demoMenu": false,
+  "hours": {
+    "it": "Tutti i giorni · 12:00 – 00:00",
+    "en": "Every day · 12:00 – 00:00"
+  },
   "booking": {
     "enabled": false,
     "endpoint": "https://script.google.com/macros/s/AKfycbx3OAR1oHYP81_CSF4pdfXRdUK0RgHlBU_NZ3hPt7-ziiFBkw2geMgVHJwXmRpqMf-F_Q/exec",
@@ -738,5 +740,6 @@ window.LUNGOMARE = {
       "11+"
     ],
     "openingDate": "2026-12-04"
-  }
+  },
+  "venue": "lungomare"
 };
