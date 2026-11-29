@@ -169,3 +169,64 @@ html{scroll-padding-top:65px}
 .map-box iframe{display:block;width:100%;height:100%;min-height:360px;border:0}
 @media(max-width:850px){.booking .booking-layout{grid-template-columns:minmax(0,1fr);gap:30px}.booking .booking-intro{gap:22px}}
 @media(max-width:640px){.booking .booking-intro h2{font-size:clamp(46px,11vw,73px)}.booking .booking-layout{gap:24px}.booking .booking-panel .form-grid{grid-template-columns:1fr;gap:16px}.map-box iframe{min-height:300px}}
+
+/* V16 — mobile layout: phones and small tablets */
+@media(max-width:760px){
+ html{scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+ body{min-width:0}
+ .header,.header.compact{height:64px;padding-inline:16px}
+ .header-actions{min-width:0;width:100%;gap:12px}
+ .header-actions .language{gap:2px;flex-shrink:0}
+ .language button{min-width:32px;min-height:44px;font-size:12px;padding:8px 4px}
+ .header-book{min-height:44px;padding-inline:20px;white-space:nowrap}
+ .hamburger{flex:0 0 44px}
+ .header .nav{max-height:calc(100dvh - 64px);overflow-y:auto;overscroll-behavior:contain}
+ .header .nav a{min-height:48px}
+ .hero{min-height:calc(100svh - 64px);padding:24px 12px}
+ .hero-media{background:var(--ivory) url("hero-poster.jpg") center center/cover no-repeat}
+ .hero-media video{object-position:center center}
+ .hero-content{min-width:0;width:100%;max-width:100%;gap:15px}
+ .hero-logo{width:clamp(125px,39vw,175px)}
+ .hero-title,.video-active .hero-title{font-size:clamp(32px,10.8vw,72px);line-height:1.16;white-space:normal;overflow:visible;padding:.1em 0 .2em;text-align:center}
+ .section,.booking.section{padding:36px 20px}
+ .section h2,.contact-copy h2,.booking .booking-intro h2{font-size:clamp(42px,11vw,68px);line-height:1.06;overflow-wrap:normal}
+ .gallery-heading{margin-bottom:20px}
+ .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .gallery-grid button,.gallery-grid button:first-child{min-width:0;grid-column:auto}
+ .gallery-grid img,.gallery-grid button:first-child img{aspect-ratio:4/5;width:100%;height:auto;object-fit:cover}
+ .menu-layout,.menu-content,.booking .booking-layout,.booking .booking-intro,.booking .booking-panel,.contact-layout{min-width:0;max-width:100%;grid-template-columns:minmax(0,1fr)}
+ .tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;max-width:100%;padding:2px 2px 10px;margin-bottom:12px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+ .tabs button{flex:0 0 auto;min-height:44px;padding:10px 14px;white-space:nowrap;font-size:12px}
+ .menu-item{padding:14px 0}
+ .menu-item header{gap:12px;align-items:baseline}
+ .menu-item h3{min-width:0;font-size:25px;line-height:1.15}
+ .menu-item p{font-size:13px;line-height:1.65}
+ .booking .booking-layout{gap:24px}
+ .booking-details{grid-template-columns:minmax(0,1fr);gap:0}
+ .booking-detail{padding:12px 0;font-size:14px}
+ .booking .booking-panel .form-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+ .booking .form-grid label{min-width:0;font-size:13px}
+ .booking .booking-panel .form-grid :is(input,select,textarea){font-size:16px;min-height:48px;min-width:0;max-width:100%;width:100%;box-sizing:border-box}
+ .booking .form-grid input[type=date]{-webkit-appearance:none;appearance:none;display:block;text-align:left}
+ .booking .form-grid input[type=date]::-webkit-date-and-time-value{text-align:left}
+ .booking .booking-actions{flex-direction:column;align-items:stretch;gap:12px}
+ .booking .booking-actions>.button{width:100%;min-height:48px}
+ #booking-call a{display:inline-block;padding-block:10px;overflow-wrap:anywhere}
+ .contact-links a{display:inline-flex;align-items:center;min-height:44px}
+ .map-box,.map-box iframe{width:100%;height:320px;min-height:320px}
+ .footer{padding:28px 20px max(24px,env(safe-area-inset-bottom))}
+ .footer-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+ .footer-main>div:first-child{grid-column:1/-1}
+ .footer-main a{overflow-wrap:anywhere;line-height:1.6}
+ #lightbox{max-width:calc(100% - 24px);max-height:90dvh}
+}
+@media(max-width:360px){
+ .section,.booking.section{padding-inline:16px}
+ .header,.header.compact{padding-inline:12px}
+ .header-book{padding-inline:12px}
+ .header-actions{gap:8px}
+ .section h2,.booking .booking-intro h2,.contact-copy h2{font-size:39px}
+}
+@media(max-width:760px) and (prefers-reduced-motion:reduce){
+ .hero-media{background-image:url("hero-poster.jpg")}
+}
