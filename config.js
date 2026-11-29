@@ -7,43 +7,43 @@ window.LUNGOMARE = {
     {
       "src": "gallery-1.webp",
       "alt": {
-        "it": "Terrazza – immagine dimostrativa",
-        "en": "Terrace – illustrative image"
+        "it": "Terrazza – ispirazione",
+        "en": "Terrace – inspiration"
       }
     },
     {
       "src": "gallery-2.webp",
       "alt": {
-        "it": "Pizza – immagine dimostrativa",
-        "en": "Pizza – illustrative image"
+        "it": "Pizza – ispirazione",
+        "en": "Pizza – inspiration"
       }
     },
     {
       "src": "gallery-3.webp",
       "alt": {
-        "it": "Interni – immagine dimostrativa",
-        "en": "Interior – illustrative image"
+        "it": "Interni – ispirazione",
+        "en": "Interior – inspiration"
       }
     },
     {
       "src": "gallery-4.webp",
       "alt": {
-        "it": "Impasto – immagine dimostrativa",
-        "en": "Dough – illustrative image"
+        "it": "Impasto – ispirazione",
+        "en": "Dough – inspiration"
       }
     },
     {
       "src": "gallery-5.webp",
       "alt": {
-        "it": "Pizza – immagine dimostrativa",
-        "en": "Pizza – illustrative image"
+        "it": "Pizza – ispirazione",
+        "en": "Pizza – inspiration"
       }
     },
     {
       "src": "gallery-6.webp",
       "alt": {
-        "it": "Lungomare – immagine dimostrativa",
-        "en": "Waterfront – illustrative image"
+        "it": "Lungomare – ispirazione",
+        "en": "Waterfront – inspiration"
       }
     }
   ],
