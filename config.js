@@ -1,46 +1,46 @@
 /* Sostituire contenuti dimostrativi e confermare orari prima della pubblicazione. */
 window.LUNGOMARE = {
   "showOpening": true,
-  "video": "assets/hero.mp4",
-  "poster": "assets/hero-poster.jpg",
+  "video": "hero.mp4",
+  "poster": "hero-poster.jpg",
   "gallery": [
     {
-      "src": "assets/gallery-1.webp",
+      "src": "gallery-1.webp",
       "alt": {
         "it": "Terrazza – immagine dimostrativa",
         "en": "Terrace – illustrative image"
       }
     },
     {
-      "src": "assets/gallery-2.webp",
+      "src": "gallery-2.webp",
       "alt": {
         "it": "Pizza – immagine dimostrativa",
         "en": "Pizza – illustrative image"
       }
     },
     {
-      "src": "assets/gallery-3.webp",
+      "src": "gallery-3.webp",
       "alt": {
         "it": "Interni – immagine dimostrativa",
         "en": "Interior – illustrative image"
       }
     },
     {
-      "src": "assets/gallery-4.webp",
+      "src": "gallery-4.webp",
       "alt": {
         "it": "Impasto – immagine dimostrativa",
         "en": "Dough – illustrative image"
       }
     },
     {
-      "src": "assets/gallery-5.webp",
+      "src": "gallery-5.webp",
       "alt": {
         "it": "Pizza – immagine dimostrativa",
         "en": "Pizza – illustrative image"
       }
     },
     {
-      "src": "assets/gallery-6.webp",
+      "src": "gallery-6.webp",
       "alt": {
         "it": "Lungomare – immagine dimostrativa",
         "en": "Waterfront – illustrative image"
