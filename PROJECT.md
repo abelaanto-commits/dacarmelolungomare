@@ -1,0 +1,69 @@
+# Da Carmelo Ortigia — PROJECT.md
+
+Aggiornato: 30 novembre 2026.
+
+## Obiettivo
+Un unico sito per il brand Da Carmelo, con due sedi distinte a Ortigia: Al Crocifisso e Al Lungomare. Preservare l'identità e i contenuti del Crocifisso e valorizzare il Lungomare come pizzeria con un'identità visiva coerente ma riconoscibile.
+
+## Repository e ambienti
+- Repository: https://github.com/abelaanto-commits/dacarmelolungomare
+- Branch di lavoro: main
+- Anteprima: https://abelaanto-commits.github.io/dacarmelolungomare/
+- Dominio di destinazione: dacarmeloortigia.it.
+- Non intervenire su Aruba, DNS o sito di produzione fino alla verifica e all'approvazione della migrazione.
+- Le pagine di anteprima hanno attualmente la direttiva noindex: rivalutarla prima della pubblicazione definitiva.
+
+## Requisiti funzionali e grafici
+- Homepage unica con due fotografie e scelta della sede; effetto hover desktop e interazione equivalente fruibile su touch.
+- Due pagine dedicate, navigazione tra sedi e continuità del brand.
+- Conservare logo, identità, materiali e contenuti già disponibili per Al Crocifisso.
+- Lungomare: stile elegante, essenziale, hero con denominazione discreta; niente slogan, data di apertura, CTA superflue nella hero o riferimenti a demo. Header compatto, sezioni ravvicinate, prenotazioni integrate nell'impaginazione.
+- Catalogo menù comune, modificabile per singola sede (prezzi, disponibilità e contenuti), senza duplicazioni inutili.
+- Italiano e inglese; completare la copertura di entrambe le sedi.
+- Contatti, orari e mappe per sede; mappe visibili senza richiedere un clic per caricarle, nel rispetto dei requisiti privacy applicabili.
+- Prenotazioni chiaramente associate alla sede corretta. Non attivare sistemi di prenotazione non ancora verificati.
+- Layout responsive; ottimizzazione mobile, immagini e video, accessibilità e navigazione.
+- Nessun riferimento a demo nell'interfaccia pubblica.
+
+## Informazioni pubbliche delle sedi
+- Al Crocifisso: telefono +39 0931 138 5898; preservare i dati e i materiali esistenti, verificandoli prima del rilascio.
+- Al Lungomare: Via Lungomare Alfeo 13, Siracusa; telefono +39 0931 138 0163; solo pizzeria. Apertura prevista il 4 dicembre 2026, da riconfermare prima della pubblicazione.
+- Instagram comune al brand; confermare il collegamento finale.
+
+## Struttura verificata del codice
+- `index.html`: homepage con scelta fra le due sedi.
+- `crocifisso.html`: pagina Al Crocifisso; contenuti, stili e logica in parte incorporati nel documento; media dedicati.
+- `lungomare.html`: pagina Al Lungomare.
+- `menu-catalog.js`: catalogo condiviso con differenziazione per sede.
+- `config.js`: configurazione del sito.
+- `app.js`: logica interattiva del Lungomare, inclusa gestione lingua e prenotazioni.
+- `style.css`, `venues.css`: stili del Lungomare e componenti relativi alle sedi.
+- `logo.png`, `crocifisso-media-*`, `gallery-*`: materiali grafici e multimediali; controllare i riferimenti e sostituire i contenuti temporanei con quelli definitivi.
+
+## Stato al 30/11/2026
+Nel branch main sono presenti le tre pagine, i collegamenti tra sedi, il catalogo comune, i riferimenti alle mappe e i recapiti telefonici. Questa verifica riguarda il codice sorgente, non un collaudo visivo o funzionale completo.
+La modalità di prenotazione attuale va verificata e mantenuta telefonica finché l'eventuale integrazione online non è pronta.
+Foto, prezzi e disponibilità del Lungomare non vanno considerati definitivi senza conferma.
+
+## Prossime attività
+- [ ] Verificare visivamente homepage e pagine sedi su desktop e smartphone; controllare hover, touch, navigazione, leggibilità e coerenza grafica.
+- [ ] Testare caricamento di immagini, video e mappe di entrambe le sedi.
+- [ ] Inserire foto e video definitivi del Lungomare quando disponibili.
+- [ ] Confermare menù, prezzi, disponibilità, orari e contatti per ciascuna sede.
+- [ ] Completare e verificare la versione inglese, soprattutto Al Crocifisso.
+- [ ] Verificare flusso di prenotazione per sede, privacy e gestione dati prima di attivare la prenotazione online.
+- [ ] Verificare profili Google Business, SEO, URL precedenti, redirect e metadati.
+- [ ] Collaudare e ottenere approvazione prima di migrare il dominio o modificare Aruba.
+
+## Metodo di lavoro
+1. Leggere questo documento e il codice aggiornato sul repository prima di ogni intervento.
+2. Modificare solo i file e le parti pertinenti, senza riscrivere il sito intero inutilmente.
+3. Preservare le funzionalità esistenti e verificare le dipendenze tra le due sedi.
+4. Registrare le modifiche con commit descrittivi; aggiornare PROJECT.md per decisioni, requisiti e cambiamenti significativi.
+5. Distinguere le modifiche implementate da quelle realmente collaudate. Non dichiarare verifiche mai eseguite.
+6. Non inserire credenziali, chiavi, dati personali, comunicazioni private o informazioni riservate in questo repository pubblico.
+7. Nelle nuove chat usare il repository come fonte del codice, senza incollare interi file se non necessario.
+
+## Registro
+- 29/11/2026: impostazione del sito unico con homepage e pagine dedicate, recupero dei contenuti Crocifisso e catalogo condiviso.
+- 30/11/2026: aggiunto PROJECT.md; verificata la presenza dei principali file su main. Nessun cambiamento grafico o funzionale del sito in questo commit.
