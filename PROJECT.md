@@ -67,3 +67,5 @@ Foto, prezzi e disponibilità del Lungomare non vanno considerati definitivi sen
 ## Registro
 - 29/11/2026: impostazione del sito unico con homepage e pagine dedicate, recupero dei contenuti Crocifisso e catalogo condiviso.
 - 30/11/2026: aggiunto PROJECT.md; verificata la presenza dei principali file su main. Nessun cambiamento grafico o funzionale del sito in questo commit.
+
+- 30/11/2026: restyling editoriale della homepage (foto protagoniste, meno testo visibile, hover più discreto) e di Al Lungomare (video, tipografia, galleria, menù, prenotazioni e contatti). Stili isolati per pagina; nessuna nuova sezione, nessuna modifica a Crocifisso, catalogo, script, configurazione o dominio. Verifica del codice eseguita; collaudo visivo e funzionale su dispositivi ancora da fare.
