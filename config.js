@@ -54,7 +54,7 @@ window.LUNGOMARE = {
   "booking": {
     "enabled": false,
     "endpoint": "https://script.google.com/macros/s/AKfycbx3OAR1oHYP81_CSF4pdfXRdUK0RgHlBU_NZ3hPt7-ziiFBkw2geMgVHJwXmRpqMf-F_Q/exec",
-    "privacyUrl": "",
+    "privacyPublished": true,
     "times": [
       "12:00",
       "12:30",
