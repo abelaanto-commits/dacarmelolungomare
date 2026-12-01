@@ -42,7 +42,7 @@ Un unico sito per il brand Da Carmelo, con due sedi distinte a Ortigia: Al Croci
 
 ## Stato al 30/11/2026
 Nel branch main sono presenti le tre pagine, i collegamenti tra sedi, il catalogo comune, i riferimenti alle mappe e i recapiti telefonici. Questa verifica riguarda il codice sorgente, non un collaudo visivo o funzionale completo.
-La modalità di prenotazione attuale va verificata e mantenuta telefonica finché l'eventuale integrazione online non è pronta.
+La modalità di prenotazione attuale resta telefonica finché l'eventuale integrazione online non è pronta; i moduli sono visibili ma disabilitati durante questa fase.
 Foto, prezzi e disponibilità del Lungomare non vanno considerati definitivi senza conferma.
 
 ## Prossime attività
@@ -73,3 +73,5 @@ Foto, prezzi e disponibilità del Lungomare non vanno considerati definitivi sen
 - 30/11/2026: seconda revisione editoriale. Landing a tutta larghezza con due fotografie originali contigue, separazione di 1 px, titoli centrati, navigazione bilingue e hover moderato; eliminati gli elementi ripetitivi già nascosti. Lungomare: navigazione desktop a singola riga, hero video con tinta uniforme e poster precaricato, galleria asimmetrica 12 colonne (layout alternato su mobile), menù tipografico, prenotazioni e collegamento all'altra sede integrati con divisori sottili, mappa e footer coordinati. Nessun nuovo contenuto o asset; Crocifisso, script, configurazione, menù e dominio invariati. Controllo GitHub del diff e dei riferimenti esistenti eseguito. Non è stato possibile aprire l'anteprima pubblica dall'ambiente di verifica (rete non disponibile; servizio browser esterno senza credito); pubblicazione GitHub Pages e collaudo visivo/operativo a 1440/768/390 px restano da verificare. Non attribuire a questa revisione una verifica su dispositivi effettivi.
 
 - 30/11/2026: aggiornato il footer del Lungomare con «Al Lungomare e Al Crocifisso» e il testo di rinvio alla seconda sede con «Verifica la disponibilità nella nostra seconda sede.» (anche in inglese). Crocifisso invariato.
+
+- 01/12/2026: uniformata la sezione «Non trovi posto?» nelle due sedi tramite second-location.css condiviso, con testo identico e collegamenti reciproci alla prenotazione. Ripristinata la visibilità di entrambi i moduli, mantenendo campi e invio disabilitati quando il servizio online non è configurato; mantenuti avviso e recapito telefonico specifico per sede. Nessuna richiesta inviata, nessuna modifica al gestionale. Verifica statica dei sorgenti; pubblicazione e collaudo browser da confermare.
