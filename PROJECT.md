@@ -1,6 +1,6 @@
 # Da Carmelo Ortigia — PROJECT.md
 
-Aggiornato: 30 novembre 2026.
+Aggiornato: 1 dicembre 2026.
 
 ## Obiettivo
 Un unico sito per il brand Da Carmelo, con due sedi distinte a Ortigia: Al Crocifisso e Al Lungomare. Preservare l'identità e i contenuti del Crocifisso e valorizzare il Lungomare come pizzeria con un'identità visiva coerente ma riconoscibile.
@@ -79,3 +79,7 @@ Foto, prezzi e disponibilità del Lungomare non vanno considerati definitivi sen
 - 01/12/2026: reso il modulo Lungomare indipendente dalle animazioni di apparizione, esplicitato il layout del form e incrementata la versione dello script. Campi e invio restano disabilitati finché il gestionale non è configurato. Anteprima pubblica non accessibile dal verificatore; collaudo visivo da confermare.
 
 - 01/12/2026: predisposto nel config.js del Lungomare lo stesso endpoint pubblico Google Apps Script già presente nei siti Sorelle a Mare e Il Messinese e nel gestionale Savanto. Nessuna chiave amministrativa nel frontend. L'invio resta disattivato: verificare che la versione RILASCIO con action create_lungomare_public sia effettivamente in produzione, completare l'informativa privacy, poi abilitare LUNGOMARE_PUBLIC_ENABLED nelle proprietà dello script e il flag enabled nel frontend. Effettuare una prenotazione di prova autorizzata e controllarne la sede, lo stato, l'assenza di duplicati e la ricezione in Savanto. Nessuna modifica ad Apps Script, Google Sheet, altri siti o altri flussi effettuata in questo passaggio.
+
+- 01/12/2026: verifica dell’integrazione Savanto per Al Lungomare. Su GitHub Pages il modulo è visibile e l’invio è disabilitato, con prenotazione telefonica disponibile. Il deployment Google collegato al sito esegue la versione 14, che non contiene `create_lungomare_public`. Per l'attivazione occorre una revisione compatibile con il gestionale e con le integrazioni già operative.
+  - Verifiche simulate con dati fittizi: il modulo usa la richiesta prevista e riutilizza lo stesso ID in caso di nuovo invio con dati invariati. La funzione pubblica della versione 18, eseguita isolatamente con foglio simulato, valida i dati, imposta la sede Al Lungomare e registra una sola riga per ID. Lo stato previsto è «Nuova», con conferma manuale del locale. Gli orari sono opzioni per la richiesta e non esprimono disponibilità in tempo reale. Savanto conserva il nome della sede, ma occorre correggere la lettura del valore «11+».
+  - Restano da verificare il file RILASCIO della Library, la compatibilità della sincronizzazione con il rilascio, l’instradamento email per la sede, l’informativa privacy e il collaudo con un record marcatamente di prova. Prima di intervenire sul servizio Google, conservare una copia privata del codice, della configurazione e del riferimento alla versione pubblicata. L'invio online resta disabilitato. Nessuna prenotazione o notifica è stata inviata in questa verifica.
