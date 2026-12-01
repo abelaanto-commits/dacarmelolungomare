@@ -75,3 +75,5 @@ Foto, prezzi e disponibilità del Lungomare non vanno considerati definitivi sen
 - 30/11/2026: aggiornato il footer del Lungomare con «Al Lungomare e Al Crocifisso» e il testo di rinvio alla seconda sede con «Verifica la disponibilità nella nostra seconda sede.» (anche in inglese). Crocifisso invariato.
 
 - 01/12/2026: uniformata la sezione «Non trovi posto?» nelle due sedi tramite second-location.css condiviso, con testo identico e collegamenti reciproci alla prenotazione. Ripristinata la visibilità di entrambi i moduli, mantenendo campi e invio disabilitati quando il servizio online non è configurato; mantenuti avviso e recapito telefonico specifico per sede. Nessuna richiesta inviata, nessuna modifica al gestionale. Verifica statica dei sorgenti; pubblicazione e collaudo browser da confermare.
+
+- 01/12/2026: reso il modulo Lungomare indipendente dalle animazioni di apparizione, esplicitato il layout del form e incrementata la versione dello script. Campi e invio restano disabilitati finché il gestionale non è configurato. Anteprima pubblica non accessibile dal verificatore; collaudo visivo da confermare.
