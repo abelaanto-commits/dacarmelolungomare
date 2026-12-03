@@ -775,22 +775,22 @@ footer{
       <span class="sec-label">Prenotazioni</span>
       <h2 class="sec-title">Prenota<br/><em>il tuo tavolo</em></h2>
       <div class="ornament"><div class="ornament-line"></div><span>◆</span></div>
-      <p>Per prenotare al Crocifisso, usa il modulo di Da Carmelo o chiamaci.</p>
+      <p>Invia una richiesta per Da Carmelo al Crocifisso. Il tavolo è riservato solo dopo la conferma del locale.</p>
     </div>
 
     <div class="booking-card reveal-right">
-      <div class="booking-preview-note"><a class="btn-prim" href="https://dacarmeloortigia.it/#prenota">Prenota online al Crocifisso</a></div><a class="venue-phone" href="tel:+3909311385898">Preferisci chiamare? 0931 138 5898</a><form id="prenotaForm" class="booking-form" style="margin-top:24px" hidden>
+      <form id="prenotaForm" class="booking-form" style="margin-top:24px"><div hidden aria-hidden="true"><label>Sito web<input name="website" tabindex="-1" autocomplete="off"></label></div>
         <div class="booking-field">
           <label for="nome">Nome</label>
-          <input id="nome" name="customer_name" type="text" autocomplete="name" required placeholder="Nome e cognome"/>
+          <input id="nome" name="customer_name" maxlength="150" type="text" autocomplete="name" required placeholder="Nome e cognome"/>
         </div>
         <div class="booking-field">
           <label for="telefono">Telefono</label>
-          <input id="telefono" name="phone" type="tel" autocomplete="tel" required placeholder="Es. 333 123 4567"/>
+          <input id="telefono" name="phone" maxlength="35" type="tel" autocomplete="tel" required placeholder="Es. 333 123 4567"/>
         </div>
         <div class="booking-field full">
           <label for="email">Email</label>
-          <input id="email" name="email" type="email" autocomplete="email" required placeholder="nome@email.com"/>
+          <input id="email" name="email" maxlength="150" type="email" autocomplete="email" required placeholder="nome@email.com"/>
         </div>
         <div class="booking-field">
           <label for="data">Data</label>
@@ -813,9 +813,11 @@ footer{
         </div>
         <div class="booking-field full">
           <label for="note">Note</label>
-          <textarea id="note" name="notes" placeholder="Allergie, richieste particolari o occasioni speciali"></textarea>
+          <textarea id="note" name="notes" maxlength="500" placeholder="Richieste per il tavolo (non inserire dati sanitari)"></textarea>
         </div>
+        <details id="crocifisso-privacy" class="booking-field full booking-note" style="text-align:left"><summary style="cursor:pointer;font-weight:600">Informativa privacy per le prenotazioni al Crocifisso</summary><p style="margin-top:10px"><strong>Titolare e contatti.</strong> Scuola Alimentare S.r.l., Via Lungomare Alfeo 13, 96100 Siracusa (SR). Per informazioni o richieste sui tuoi dati: prenotazioni.dacarmelo@gmail.com.</p><p style="margin-top:10px"><strong>Quali dati usiamo e perché.</strong> Usiamo nome, telefono, email e dettagli della richiesta per gestire la prenotazione al Crocifisso e contattarti per confermarla, modificarla o annullarla. La base giuridica è l’esecuzione di misure precontrattuali su tua richiesta (art. 6, par. 1, lett. b del GDPR). I campi obbligatori servono per inviare la richiesta. Le note sono facoltative: non inserire dati sanitari o altre informazioni sensibili.</p><p style="margin-top:10px"><strong>Chi accede ai dati.</strong> Le richieste sono consultate dal personale autorizzato. Usiamo servizi Google per archiviare i dati e gestire le notifiche. L’uso di questi servizi può comportare trasferimenti fuori dallo Spazio economico europeo. A seconda del caso si applicano decisioni di adeguatezza o garanzie come le clausole contrattuali standard. Puoi scriverci per sapere quali garanzie si applicano e chiederne una copia.</p><p style="margin-top:10px"><strong>Per quanto tempo li conserviamo.</strong> Per il tempo necessario a gestire la prenotazione o chiudere la richiesta. Possiamo conservarli più a lungo se necessario per adempiere a obblighi di legge o gestire eventuali contestazioni.</p><p style="margin-top:10px"><strong>I tuoi diritti.</strong> Nei casi previsti dal GDPR puoi chiedere accesso, rettifica, cancellazione, limitazione del trattamento e portabilità dei dati scrivendo all’indirizzo indicato sopra. Puoi anche presentare un reclamo al Garante per la protezione dei dati personali. Le richieste di prenotazione sono valutate dal personale, non da un sistema automatico.</p></details>
         <button type="submit" class="btn-prim booking-submit" disabled>Invia richiesta</button>
+        <p id="crocifisso-booking-status" role="status" aria-live="polite" class="booking-note" hidden></p>
         <p class="booking-note">Per richieste last-minute chiama <a href="tel:09311385898">0931 138 5898</a>.</p>
       </form>
     </div>
@@ -936,8 +938,33 @@ function closeLB(e) {
 }
 document.addEventListener('keydown', e => { if(e.key==='Escape') closeLB(); });
 
-// Anteprima: nessuna richiesta reale al gestionale.
-const prenotaForm=document.getElementById('prenotaForm');prenotaForm.addEventListener('submit',e=>e.preventDefault());prenotaForm.querySelectorAll('input,select,textarea,button').forEach(el=>el.disabled=true);
+// Prenotazioni Crocifisso: la sede viene associata sul server.
+(() => {
+  const form=document.getElementById('prenotaForm');
+  const button=form.querySelector('button[type="submit"]');
+  const status=document.getElementById('crocifisso-booking-status');
+  const endpoint='https://script.google.com/macros/s/AKfycbx3OAR1oHYP81_CSF4pdfXRdUK0RgHlBU_NZ3hPt7-ziiFBkw2geMgVHJwXmRpqMf-F_Q/exec';
+  form.elements.booking_date.min=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Rome'});
+  let requestId='', busy=false;
+  button.disabled=false;
+  form.addEventListener('input',()=>{if(!busy)requestId='';});
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    if(busy||!form.reportValidity())return;
+    busy=true; button.disabled=true; status.hidden=false; status.textContent='Invio in corso…';
+    try {
+      requestId=requestId||crypto.randomUUID();
+      const payload=new URLSearchParams(new FormData(form));
+      payload.set('action','create_crocifisso_public'); payload.set('request_id',requestId);
+      const response=await fetch(endpoint,{method:'POST',body:payload,redirect:'follow',credentials:'omit'});
+      if(!response.ok)throw Error('HTTP');
+      const data=await response.json();
+      if(data.ok!==true){status.textContent='Richiesta non accettata. Controlla i dati o chiama il 0931 138 5898.';return;}
+      form.reset(); requestId=''; status.textContent='Richiesta ricevuta. Attendi la conferma del locale.';
+    } catch {status.textContent='Non siamo riusciti a verificare l’invio. Riprova con gli stessi dati o chiama il 0931 138 5898.';}
+    finally {busy=false;button.disabled=false;}
+  });
+})();
 // Il catalogo comune mantiene i contenuti originali; le righe statiche rimangono come fallback.
 const menu=window.getDaCarmeloMenu('crocifisso');document.getElementById('croc-cover').textContent='Coperto '+(window.DA_CARMELO_MENU.venues.crocifisso.coverCharge||'da confermare');
 const make=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n};
