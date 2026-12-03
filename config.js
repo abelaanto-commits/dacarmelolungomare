@@ -52,7 +52,7 @@ window.LUNGOMARE = {
     "en": "Every day · 12:00 – 00:00"
   },
   "booking": {
-    "enabled": false,
+    "enabled": true,
     "endpoint": "https://script.google.com/macros/s/AKfycbx3OAR1oHYP81_CSF4pdfXRdUK0RgHlBU_NZ3hPt7-ziiFBkw2geMgVHJwXmRpqMf-F_Q/exec",
     "privacyPublished": true,
     "times": [
