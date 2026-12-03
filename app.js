@@ -20,7 +20,7 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduc
 $('#close-lightbox').addEventListener('click',()=>$('#lightbox').close());$('#lightbox').addEventListener('click',e=>{if(e.target===$('#lightbox'))$('#lightbox').close()});
 const form=$('#booking-form');
 $('#gallery-demo').hidden=!cfg.demoGallery;$('#menu-demo').hidden=true;$('#menu-footnote').hidden=false;
-$('#booking-demo').hidden=bookingReady;$('#booking-offline').hidden=true;form.hidden=false;form.querySelectorAll('input,select,textarea,button').forEach(el=>el.disabled=!bookingReady);$('#booking-call').hidden=bookingReady;if(privacyNotice)privacyNotice.hidden=!privacyReady;
+$('#booking-demo').hidden=bookingReady;$('#booking-confirmation').hidden=!bookingReady;$('#booking-offline').hidden=true;form.hidden=false;form.querySelectorAll('input,select,textarea,button').forEach(el=>el.disabled=!bookingReady);$('#booking-call').hidden=bookingReady;if(privacyNotice)privacyNotice.hidden=!privacyReady;
 const date=form.elements.booking_date;date.min=[new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Rome'}),booking.openingDate].sort().at(-1);
 for(const [name,values] of [['booking_time',booking.times],['guests',booking.guests]])for(const value of values){const opt=el('option',String(value));opt.value=value;form.elements[name].append(opt)}
 let requestId='';
