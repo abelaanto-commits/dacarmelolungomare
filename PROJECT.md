@@ -95,3 +95,5 @@ Foto, prezzi e disponibilità del Lungomare non vanno considerati definitivi sen
 - 11/12/2026: integrato il menù definitivo di Al Lungomare in italiano e inglese. Cinque categorie navigabili, 35 piatti, prezzi, contorno dei panozzi e legenda degli allergeni. Supplementi e coperto esclusi per indicazione del locale. Il catalogo del Lungomare usa categorie proprie all’interno del catalogo del sito.
 
 - 11/12/2026: aggiornata la Galleria del Lungomare con due fotografie originali della terrazza e della tavola sul mare. Conservate le due immagini illustrative delle pizze e quella dell’impasto, con una nota bilingue in galleria.
+
+- 11/12/2026: rimossa temporaneamente la Galleria del Lungomare con i relativi collegamenti e le immagini dedicate. La foto di copertina usata nella scelta delle sedi resta disponibile. Le cinque immagini della galleria precedente sono recuperabili dalla revisione `4f071b2`.

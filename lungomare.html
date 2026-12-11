@@ -13,7 +13,7 @@
 <link href="style.css?v=17" rel="stylesheet"/>
 <link rel="preload" as="image" href="hero-poster.jpg"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Da Carmelo Lungomare","servesCuisine":"Pizza","telephone":"+39 0931 138 0163","address":{"@type":"PostalAddress","streetAddress":"Lungomare Alfeo 13","postalCode":"96100","addressLocality":"Siracusa","addressRegion":"SR","addressCountry":"IT"},"sameAs":["https://www.instagram.com/dacarmelortigia"]}</script>
-<script defer="" src="menu-catalog.js?v=19"></script><script defer="" src="config.js?v=28"></script><script defer="" src="app.js?v=27"></script>
+<script defer="" src="menu-catalog.js?v=19"></script><script defer="" src="config.js?v=29"></script><script defer="" src="app.js?v=28"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,72,400&amp;display=swap"/>
 <link rel="stylesheet" href="venues.css?v=18"><style>
 /* Lungomare — site-specific editorial composition */
@@ -42,20 +42,6 @@
 .lungomare .hero-title,.lungomare .video-active .hero-title{font-size:clamp(55px,7vw,110px);line-height:1.13;letter-spacing:-.05em;padding:.06em .12em .14em;text-shadow:none}
 .lungomare .section,.lungomare .booking.section{padding:clamp(48px,5.6vw,82px) var(--pad)}
 .lungomare .section h2,.lungomare .booking .booking-intro h2,.lungomare .contact-copy h2{font:400 clamp(49px,5.3vw,79px)/1.04 var(--serif);letter-spacing:-.035em}
-.lungomare .gallery-heading{display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin-bottom:clamp(22px,3vw,38px)}
-.lungomare .gallery-heading .demo-note{opacity:1;color:var(--muted);margin:0;font-size:12px;max-width:none}
-.lungomare .gallery-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:clamp(100px,13vw,200px);gap:clamp(7px,1vw,14px);align-items:stretch}
-.lungomare .gallery-grid button,.lungomare .gallery-grid button:first-child{grid-column:span 4;grid-row:auto;min-width:0;min-height:0;overflow:hidden}
-.lungomare .gallery-grid button:first-child{grid-column:span 7;grid-row:span 2}
-.lungomare .gallery-grid button:nth-child(2),.lungomare .gallery-grid button:nth-child(3){grid-column:span 5}
-.lungomare .gallery-grid button:nth-child(n+4){grid-row:span 1}
-@media(min-width:761px){
- .lungomare .gallery-grid button:nth-child(4):nth-last-child(2),.lungomare .gallery-grid button:nth-child(5):last-child{grid-column:span 6}
-}
-.lungomare .gallery-grid button:first-child img{object-position:center 61%}
-.lungomare .gallery-grid img,.lungomare .gallery-grid button:first-child img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;transition:transform .75s var(--ease)}
-.lungomare .gallery-grid button:hover img{transform:scale(1.035)}
-.lungomare .gallery-grid button:focus-visible{outline-offset:3px}
 .lungomare .menu{background:#f0ebe2;border-block:1px solid var(--line)}
 .lungomare .menu-layout{gap:clamp(22px,3vw,38px)}
 .lungomare #menu-tabs{gap:8px clamp(18px,2.5vw,36px);padding:0 0 4px;margin:0 0 15px;border-bottom:1px solid var(--line)}
@@ -107,12 +93,6 @@
  .lungomare .hero-logo{width:clamp(132px,38vw,180px)}
  .lungomare .section,.lungomare .booking.section{padding:39px 20px}
  .lungomare .section h2,.lungomare .booking .booking-intro h2,.lungomare .contact-copy h2{font-size:clamp(41px,10.5vw,65px)}
- .lungomare .gallery-heading{display:block;margin-bottom:20px}
- .lungomare .gallery-heading .demo-note{margin-top:7px}
- .lungomare .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;gap:7px}
- .lungomare .gallery-grid button,.lungomare .gallery-grid button:nth-child(n+2){grid-column:span 1;grid-row:auto;aspect-ratio:4/5}
- .lungomare .gallery-grid button:first-child{grid-column:1/-1;grid-row:auto;aspect-ratio:16/10}
- .lungomare .gallery-grid button:nth-child(2n):last-child{grid-column:1/-1;aspect-ratio:16/10}
  .lungomare #menu-items{grid-template-columns:minmax(0,1fr)}
  .lungomare #menu-tabs{gap:0 16px;flex-wrap:wrap;overflow:visible}
  .lungomare #menu-tabs button{flex:0 1 auto;white-space:normal;text-align:left}
@@ -124,7 +104,6 @@
  .lungomare .footer{padding:30px 20px 24px}
 }
 @media(max-width:350px){.lungomare .site-switch{gap:8px;font-size:9px}.lungomare .section,.lungomare .booking.section{padding-inline:16px}}
-@media(prefers-reduced-motion:reduce){.lungomare .gallery-grid img{transition:none!important}}
 
 
 /* Booking form must remain visible independently of reveal animations. */
@@ -141,18 +120,13 @@
 <a class="skip" data-en="Skip to content" data-it="Salta al contenuto" href="#main">Salta al contenuto</a>
 <header class="header" id="header"><div class="site-switch" aria-label="Sedi"><a class="home-link" data-page="index.html" href="index.html" data-it="Tutte le sedi" data-en="Both locations">Tutte le sedi</a><span class="site-switch-rule" aria-hidden="true"></span><a data-page="crocifisso.html" href="crocifisso.html">Al Crocifisso</a><a data-page="lungomare.html" href="lungomare.html" aria-current="page">Al Lungomare</a></div>
 
-<nav aria-label="Menu" class="nav" id="nav"><a data-en="Gallery" data-it="Galleria" href="#galleria">Galleria</a><a data-en="Menu" data-it="Menù" href="#menu">Menù</a><a data-en="Contact" data-it="Contatti" href="#contatti">Contatti</a></nav>
+<nav aria-label="Menu" class="nav" id="nav"><a data-en="Menu" data-it="Menù" href="#menu">Menù</a><a data-en="Contact" data-it="Contatti" href="#contatti">Contatti</a></nav>
 <div class="header-actions"><div aria-label="Language" class="language"><button aria-pressed="true" data-lang="it" type="button">IT</button><span>/</span><button aria-pressed="false" data-lang="en" type="button">EN</button></div><a class="button header-book" data-en="Book" data-it="Prenota" href="#prenota">Prenota</a><button aria-controls="nav" aria-expanded="false" aria-label="Apri menu" class="hamburger" type="button"><span></span><span></span></button></div>
 </header>
 <main id="main">
 <section class="hero" id="hero">
 <div aria-hidden="true" class="hero-media" id="hero-media"></div>
 <div class="hero-content"><img alt="Da Carmelo – Life's Flow – Drink Feel Eat" class="hero-logo" src="logo.png" width="500" height="333"/><h1 aria-label="Da Carmelo Lungomare" class="hero-title"><span>al Lungomare</span></h1></div>
-</section>
-<section class="gallery section" id="galleria">
-<div class="gallery-heading"><h2 class="reveal" data-en="Gallery" data-it="Galleria">Galleria</h2><p class="demo-note" data-en="Pizza and dough images are illustrative." data-it="Le immagini delle pizze e dell’impasto sono illustrative." id="gallery-demo">Le immagini delle pizze e dell’impasto sono illustrative.</p></div>
-<div class="gallery-grid" hidden="" id="gallery-grid"></div>
-<div class="gallery-empty reveal" id="gallery-empty"><div><p data-en="Coming soon" data-it="Disponibile a breve">Disponibile a breve</p></div></div>
 </section>
 <section class="menu section" id="menu">
 <div class="menu-layout"><div class="menu-title reveal"><h2 data-en="Menu" data-it="Menù">Menù</h2></div><div class="menu-content reveal"><div id="menu-empty"><p class="menu-note" data-en="Coming soon" data-it="Disponibile a breve">Disponibile a breve</p></div><div hidden="" id="menu-data"><div aria-label="Menu categories" class="tabs" id="menu-tabs" role="group"></div><p id="menu-extra" hidden></p><div id="menu-items" role="region"></div><details class="menu-allergens">
@@ -186,7 +160,6 @@
 </details><div class="booking-actions"><button class="button primary" data-en="Send request" data-it="Invia richiesta" type="submit" disabled>Invia richiesta</button><p class="demo-note" id="booking-call"><a class="booking-link" href="tel:+3909311380163" data-en="Book by phone: +39 0931 138 0163" data-it="Prenota per telefono: +39 0931 138 0163">Prenota per telefono: +39 0931 138 0163</a></p></div><p aria-live="polite" id="form-status" role="status"></p></form></div></div></section><section class="second-location"><h2 data-it="Non trovi posto?" data-en="Can't find a table?">Non trovi posto?</h2><div><p data-it="Verifica la disponibilità nella nostra seconda sede." data-en="Check availability at our second location.">Verifica la disponibilità nella nostra seconda sede.</p><a data-page="crocifisso.html#prenota" href="crocifisso.html#prenota">Al Crocifisso <span aria-hidden="true">→</span></a></div></section>
 <section class="contact section" id="contatti"><div class="contact-layout"><div class="contact-copy reveal"><h2 data-en="Contact" data-it="Contatti">Contatti</h2><address>Da Carmelo Lungomare<br/>Lungomare Alfeo 13<br/>96100 Siracusa (SR), Italia</address><a class="contact-tel" href="tel:+3909311380163">+39 0931 138 0163</a><div class="contact-links"><a data-en="Get directions ↗" data-it="Indicazioni stradali ↗" href="https://www.google.com/maps/dir/?api=1&amp;destination=Lungomare%20Alfeo%2013%2C%2096100%20Siracusa%2C%20Italia" rel="noopener" target="_blank">Indicazioni stradali ↗</a><a href="https://www.instagram.com/dacarmelortigia?igsh=bXdqb3Exa2x4YTVq" rel="noopener" target="_blank">Instagram ↗</a></div></div><div class="map-box reveal" id="map-box"><iframe title="Google Maps – Lungomare Alfeo 13, Siracusa" src="https://www.google.com/maps?q=Lungomare%20Alfeo%2013%2C%2096100%20Siracusa%2C%20Italia&amp;output=embed" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div></section>
 </main>
-<footer class="footer"><div class="footer-main"><div class="footer-brand"><img alt="Da Carmelo – Life's Flow" src="logo.png"/><span>AL LUNGOMARE E AL CROCIFISSO</span></div><div><a data-en="Gallery" data-it="Galleria" href="#galleria">Galleria</a><a data-en="Menu" data-it="Menù" href="#menu">Menù</a><a data-en="Book" data-it="Prenota" href="#prenota">Prenota</a><a data-en="Contact" data-it="Contatti" href="#contatti">Contatti</a></div><div><a data-page="crocifisso.html" href="crocifisso.html">Da Carmelo Al Crocifisso →</a><a data-page="index.html" href="index.html" data-it="Tutte le sedi" data-en="Both locations">Tutte le sedi</a><a href="https://www.instagram.com/dacarmelortigia?igsh=bXdqb3Exa2x4YTVq" rel="noopener" target="_blank">Instagram ↗</a><a href="tel:+3909311380163">+39 0931 138 0163</a></div></div><div class="footer-bottom"><span>© 2026 Da Carmelo Lungomare</span></div></footer>
+<footer class="footer"><div class="footer-main"><div class="footer-brand"><img alt="Da Carmelo – Life's Flow" src="logo.png"/><span>AL LUNGOMARE E AL CROCIFISSO</span></div><div><a data-en="Menu" data-it="Menù" href="#menu">Menù</a><a data-en="Book" data-it="Prenota" href="#prenota">Prenota</a><a data-en="Contact" data-it="Contatti" href="#contatti">Contatti</a></div><div><a data-page="crocifisso.html" href="crocifisso.html">Da Carmelo Al Crocifisso →</a><a data-page="index.html" href="index.html" data-it="Tutte le sedi" data-en="Both locations">Tutte le sedi</a><a href="https://www.instagram.com/dacarmelortigia?igsh=bXdqb3Exa2x4YTVq" rel="noopener" target="_blank">Instagram ↗</a><a href="tel:+3909311380163">+39 0931 138 0163</a></div></div><div class="footer-bottom"><span>© 2026 Da Carmelo Lungomare</span></div></footer>
 <a class="mobile-book button" data-en="Book" data-it="Prenota" href="#prenota">Prenota</a>
-<dialog id="lightbox"><button aria-label="Close" id="close-lightbox" type="button">×</button><img alt="" id="lightbox-image"/></dialog>
 </body></html>
