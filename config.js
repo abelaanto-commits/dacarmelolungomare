@@ -4,45 +4,38 @@ window.LUNGOMARE = {
   "poster": "hero-poster.jpg",
   "gallery": [
     {
-      "src": "gallery-1.webp",
+      "src": "lungomare-galleria-terrazza.jpg",
       "alt": {
-        "it": "Terrazza – ispirazione",
-        "en": "Terrace – inspiration"
+        "it": "Tavoli della terrazza di Da Carmelo al Lungomare con vista sul mare",
+        "en": "Terrace tables at Da Carmelo al Lungomare overlooking the sea"
+      }
+    },
+    {
+      "src": "lungomare-galleria-tavola.jpg",
+      "alt": {
+        "it": "Dettaglio della tavola apparecchiata sul Lungomare",
+        "en": "A close-up of a table setting on the waterfront"
       }
     },
     {
       "src": "gallery-2.webp",
       "alt": {
-        "it": "Pizza – ispirazione",
-        "en": "Pizza – inspiration"
-      }
-    },
-    {
-      "src": "gallery-3.webp",
-      "alt": {
-        "it": "Interni – ispirazione",
-        "en": "Interior – inspiration"
+        "it": "Pizza con pomodoro, mozzarella e basilico, immagine illustrativa",
+        "en": "Pizza with tomato, mozzarella and basil, illustrative image"
       }
     },
     {
       "src": "gallery-4.webp",
       "alt": {
-        "it": "Impasto – ispirazione",
-        "en": "Dough – inspiration"
+        "it": "Pizzaiolo che lavora l’impasto a mano, immagine illustrativa",
+        "en": "Pizza maker shaping dough by hand, illustrative image"
       }
     },
     {
       "src": "gallery-5.webp",
       "alt": {
-        "it": "Pizza – ispirazione",
-        "en": "Pizza – inspiration"
-      }
-    },
-    {
-      "src": "gallery-6.webp",
-      "alt": {
-        "it": "Lungomare – ispirazione",
-        "en": "Waterfront – inspiration"
+        "it": "Pizza servita su una tavola al sole, immagine illustrativa",
+        "en": "Pizza served at a sunlit table, illustrative image"
       }
     }
   ],
