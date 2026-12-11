@@ -13,7 +13,7 @@
 <link href="style.css?v=17" rel="stylesheet"/>
 <link rel="preload" as="image" href="hero-poster.jpg"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Da Carmelo Lungomare","servesCuisine":"Pizza","telephone":"+39 0931 138 0163","address":{"@type":"PostalAddress","streetAddress":"Lungomare Alfeo 13","postalCode":"96100","addressLocality":"Siracusa","addressRegion":"SR","addressCountry":"IT"},"sameAs":["https://www.instagram.com/dacarmelortigia"]}</script>
-<script defer="" src="menu-catalog.js?v=18"></script><script defer="" src="config.js?v=26"></script><script defer="" src="app.js?v=25"></script>
+<script defer="" src="menu-catalog.js?v=19"></script><script defer="" src="config.js?v=27"></script><script defer="" src="app.js?v=26"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,72,400&amp;display=swap"/>
 <link rel="stylesheet" href="venues.css?v=18"><style>
 /* Lungomare — site-specific editorial composition */
@@ -62,7 +62,12 @@
 .lungomare .menu-item h3{font-size:clamp(25px,2.35vw,34px);font-weight:600;letter-spacing:-.015em}
 .lungomare .menu-item header span{font-size:13px;font-weight:500}
 .lungomare .menu-item p{color:var(--muted);font-size:12px;line-height:1.7}
-.lungomare #menu-extra:not([hidden]),.lungomare #menu-footnote{font-size:11px;color:var(--muted);opacity:1;margin-top:22px}
+.lungomare #menu-extra{font-size:13px;color:var(--muted);margin:0 0 8px}
+.lungomare .menu-item .menu-allergen-codes{font-size:11px;margin-top:5px}
+.lungomare .menu-allergens{border-top:1px solid var(--line);margin-top:20px;padding-top:12px;color:var(--muted);font-size:13px}
+.lungomare .menu-allergens summary{width:fit-content;cursor:pointer;color:var(--deep);font-weight:600}
+.lungomare .menu-allergens ol{columns:2;column-gap:28px;padding-inline-start:24px;margin:12px 0 0}
+.lungomare .menu-allergens li{break-inside:avoid;padding:2px 8px 2px 0}
 .lungomare .booking.section{background:var(--white);border-top:0}
 .lungomare .booking .booking-layout{gap:clamp(36px,7vw,105px);grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .lungomare .booking .booking-intro{gap:27px}
@@ -105,8 +110,8 @@
  .lungomare .gallery-grid button:first-child{grid-column:1/-1;grid-row:auto;aspect-ratio:16/10}
  .lungomare .gallery-grid button:last-child{grid-column:1/-1;aspect-ratio:16/10}
  .lungomare #menu-items{grid-template-columns:minmax(0,1fr)}
- .lungomare #menu-tabs{gap:21px}
- .lungomare #menu-tabs button{flex:0 0 auto;white-space:nowrap}
+ .lungomare #menu-tabs{gap:0 16px;flex-wrap:wrap;overflow:visible}
+ .lungomare #menu-tabs button{flex:0 1 auto;white-space:normal;text-align:left}
  .lungomare .menu-item{padding:15px 0}
  .lungomare .menu-item h3{font-size:26px}
  .lungomare .booking .booking-detail{padding-block:13px}
@@ -146,7 +151,25 @@
 <div class="gallery-empty reveal" id="gallery-empty"><div><p data-en="Coming soon" data-it="Disponibile a breve">Disponibile a breve</p></div></div>
 </section>
 <section class="menu section" id="menu">
-<div class="menu-layout"><div class="menu-title reveal"><h2 data-en="Menu" data-it="Menù">Menù</h2></div><div class="menu-content reveal"><div id="menu-empty"><p class="menu-note" data-en="Coming soon" data-it="Disponibile a breve">Disponibile a breve</p></div><div hidden="" id="menu-data"><p class="demo-note" data-en="Menu at Da Carmelo al Lungomare" data-it="Menù di Da Carmelo al Lungomare" id="menu-demo">Menù di Da Carmelo al Lungomare</p><div aria-label="Menu categories" class="tabs" id="menu-tabs" role="group"></div><div id="menu-items"></div><p id="menu-extra" hidden></p><p class="demo-note" data-en="*Frozen product · Cover charge and final prices to be confirmed at the restaurant" data-it="*Prodotto surgelato · Coperto e prezzi definitivi da confermare al locale" id="menu-footnote">*Prodotto surgelato · Coperto e prezzi definitivi da confermare al locale</p></div></div></div>
+<div class="menu-layout"><div class="menu-title reveal"><h2 data-en="Menu" data-it="Menù">Menù</h2></div><div class="menu-content reveal"><div id="menu-empty"><p class="menu-note" data-en="Coming soon" data-it="Disponibile a breve">Disponibile a breve</p></div><div hidden="" id="menu-data"><div aria-label="Menu categories" class="tabs" id="menu-tabs" role="group"></div><p id="menu-extra" hidden></p><div id="menu-items" role="region"></div><details class="menu-allergens">
+  <summary data-it="Legenda allergeni" data-en="Allergen key">Legenda allergeni</summary>
+  <ol>
+    <li data-it="Glutine" data-en="Gluten">Glutine</li>
+    <li data-it="Crostacei" data-en="Crustaceans">Crostacei</li>
+    <li data-it="Uova" data-en="Eggs">Uova</li>
+    <li data-it="Pesce" data-en="Fish">Pesce</li>
+    <li data-it="Arachidi" data-en="Peanuts">Arachidi</li>
+    <li data-it="Soia" data-en="Soy">Soia</li>
+    <li data-it="Latte e lattosio" data-en="Milk and lactose">Latte e lattosio</li>
+    <li data-it="Frutta a guscio" data-en="Tree nuts">Frutta a guscio</li>
+    <li data-it="Sedano" data-en="Celery">Sedano</li>
+    <li data-it="Senape" data-en="Mustard">Senape</li>
+    <li data-it="Semi di sesamo" data-en="Sesame seeds">Semi di sesamo</li>
+    <li data-it="Anidride solforosa e solfiti" data-en="Sulphur dioxide and sulphites">Anidride solforosa e solfiti</li>
+    <li data-it="Lupini" data-en="Lupins">Lupini</li>
+    <li data-it="Molluschi" data-en="Molluscs">Molluschi</li>
+  </ol>
+</details></div></div></div>
 </section>
 <section class="booking section" id="prenota"><div class="booking-layout"><div class="booking-intro reveal"><h2 data-en="Reservations" data-it="Prenotazioni">Prenotazioni</h2><div class="booking-details"><div class="booking-detail"><h3 data-it="Orari" data-en="Opening hours">Orari</h3><div id="hours">Tutti i giorni · 12:00 – 00:00</div><div id="hours-pending" hidden data-it="In aggiornamento" data-en="To be confirmed">In aggiornamento</div></div><div class="booking-detail"><h3 data-it="Posizione" data-en="Location">Posizione</h3><address>Lungomare Alfeo 13<br>96100 Siracusa (SR), Italia</address><a class="booking-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Lungomare%20Alfeo%2013%2C%2096100%20Siracusa%2C%20Italia" target="_blank" rel="noopener" data-it="Indicazioni stradali ↗" data-en="Get directions ↗">Indicazioni stradali ↗</a></div><div class="booking-detail"><h3 data-it="Contatti" data-en="Contact">Contatti</h3><a class="booking-number" href="tel:+3909311380163">+39 0931 138 0163</a><a class="booking-link" href="https://www.instagram.com/dacarmelortigia?igsh=bXdqb3Exa2x4YTVq" target="_blank" rel="noopener">Instagram ↗</a></div></div></div><div class="booking-panel"><div hidden="" id="booking-offline"><h3 data-it="Prenota il tuo tavolo" data-en="Book your table">Prenota il tuo tavolo</h3><p data-it="Contattaci per verificare la disponibilità." data-en="Contact us to check availability.">Contattaci per verificare la disponibilità.</p><a class="phone" href="tel:+3909311380163">+39 0931 138 0163</a><a class="button primary" data-en="Book by phone" data-it="Prenota per telefono" href="tel:+3909311380163">Prenota per telefono</a></div>
 <form id="booking-form" autocomplete="on"><div hidden aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"/></label></div><p class="demo-note" data-en="To check availability, call the restaurant." data-it="Per verificare la disponibilità, chiamaci." id="booking-demo">Per verificare la disponibilità, chiamaci.</p><p id="booking-confirmation" hidden data-it="Invia la tua richiesta per il Lungomare. Il tavolo è riservato solo dopo la conferma del locale." data-en="Send your booking request for Lungomare. Your table is reserved only after the restaurant confirms.">Invia la tua richiesta per il Lungomare. Il tavolo è riservato solo dopo la conferma del locale.</p><div class="form-grid"><label><span data-en="Full name" data-it="Nome e cognome">Nome e cognome</span><input autocomplete="name" maxlength="150" name="customer_name" required=""/></label><label><span data-en="Phone" data-it="Telefono">Telefono</span><input autocomplete="tel" maxlength="35" name="phone" required="" type="tel"/></label><label><span>Email</span><input autocomplete="email" maxlength="150" name="email" required="" type="email"/></label><label><span data-en="Guests" data-it="Persone">Persone</span><select name="guests" required=""><option data-en="Select" data-it="Seleziona" value="">Seleziona</option></select></label><label><span data-en="Date" data-it="Data">Data</span><input maxlength="10" name="booking_date" required="" type="date"/></label><label><span data-en="Time" data-it="Orario">Orario</span><select name="booking_time" required=""><option data-en="Select" data-it="Seleziona" value="">Seleziona</option></select></label><label class="full"><span data-en="Notes" data-it="Note">Note</span><textarea maxlength="500" name="notes" rows="2"></textarea></label></div><details class="booking-privacy" id="booking-privacy">

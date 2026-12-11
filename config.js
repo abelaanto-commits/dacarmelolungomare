@@ -85,10 +85,6 @@ window.LUNGOMARE = {
     ],
     "openingDate": "2026-12-04"
   },
-  "venue": "lungomare",
-  "menuFootnote": {
-    "it": "*Prodotto surgelato. Prezzi definitivi e coperto da confermare al locale.",
-    "en": "*Frozen product. Final prices and cover charge to be confirmed at the restaurant."
-  }
+  "venue": "lungomare"
 };
 window.LUNGOMARE.menu=window.getDaCarmeloMenu('lungomare');

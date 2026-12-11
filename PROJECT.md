@@ -1,6 +1,6 @@
 # Da Carmelo Ortigia — PROJECT.md
 
-Aggiornato: 1 dicembre 2026.
+Aggiornato: 11 dicembre 2026.
 
 ## Obiettivo
 Un unico sito per il brand Da Carmelo, con due sedi distinte a Ortigia: Al Crocifisso e Al Lungomare. Preservare l'identità e i contenuti del Crocifisso e valorizzare il Lungomare come pizzeria con un'identità visiva coerente ma riconoscibile.
@@ -91,3 +91,5 @@ Foto, prezzi e disponibilità del Lungomare non vanno considerati definitivi sen
 - 03/12/2026: pubblicato l’aggiornamento di Savanto e del deployment Apps Script per separare l’accesso amministrativo dai moduli pubblici. Sincronizzazione verificata. Una richiesta fittizia del Lungomare, da 11+, è arrivata una sola volta nella sede corretta con stato «Nuova»; l’annullamento e l’archiviazione sono stati verificati nel foglio. Attivato il modulo online del Lungomare con conferma manuale del locale. Al Crocifisso il flusso di questa versione resta telefonico. Nessuna modifica ad Aruba o DNS.
 
 - 03/12/2026: attivato il modulo online del Crocifisso con l’informativa approvata. Il nuovo percorso assegna la sede sul server e non usa la chiave amministrativa. Il test nominativo fittizio è arrivato una sola volta nel gestionale ed è stato annullato e archiviato. Il sito storico dacarmeloortigia.it, il suo modulo e il percorso del Lungomare restano invariati.
+
+- 11/12/2026: integrato il menù definitivo di Al Lungomare in italiano e inglese. Cinque categorie navigabili, 35 piatti, prezzi, contorno dei panozzi e legenda degli allergeni. Supplementi e coperto esclusi per indicazione del locale. Il catalogo del Lungomare usa categorie proprie all’interno del catalogo del sito.
